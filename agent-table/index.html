@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>国内外代表性 Agent 模型和 BOT 整理</title>
+<style>
+:root{ --bg:#ffffff; --ink:#1a1d21; --muted:#5f666f; --line:#d8d8d8; --head:#f2f2f2; }
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#17191c; --ink:#e8eaed; --muted:#a3a9b2; --line:#3a3e44; --head:#23262b; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6;font-size:15px}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:26px;margin:0 0 8px}
+h2{font-size:19px;margin:28px 0 8px}
+p{margin:8px 0}
+.lead,.small{color:var(--muted)}
+.small{font-size:13px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 0 4px}
+.filters label{font-size:14px;color:var(--muted)}
+.filters input,.filters select{font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
+.filters input{flex:1;min-width:180px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+th{background:var(--head);font-weight:600;white-space:nowrap}
+td.num{text-align:right;white-space:nowrap}
+td.fee,td.access{text-align:center;white-space:nowrap}
+td.region{white-space:nowrap;vertical-align:middle;text-align:center;font-weight:600;background:var(--head)}
+.count{font-size:13px;color:var(--muted);margin-top:6px}
+@media (max-width:640px){
+  table{font-size:12px}
+  th,td{padding:4px 5px}
+  th{white-space:normal}
+}
+footer{margin-top:32px;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>国内外代表性 Agent 模型和 BOT 整理</h1>
+  <p class="lead">三层结构：<strong>模型是大脑，桌面 Agent 是手脚，BOT 是嘴巴</strong>。同一个模型换上不同的「壳」，就能变成三种形态——差别不在聪不聪明，而在它在哪里干活、怎么跟人打交道。共收录 69 条（模型 18 · 桌面 Agent 18 · BOT 27 · 平台/框架补充 6），国内 32 条、国外 37 条，整理于 2026 年 12 月。</p>
+
+  <div class="filters">
+    <label for="q">关键词</label>
+    <input id="q" type="search" placeholder="搜索名称、厂商、简介…">
+    <label for="regionSel">地区</label>
+    <select id="regionSel">
+      <option value="all">全部</option>
+      <option value="cn">国内</option>
+      <option value="global">国外</option>
+    </select>
+    <label for="typeSel">类型</label>
+    <select id="typeSel">
+      <option value="all">全部</option>
+      <option value="model">模型</option>
+      <option value="desktop">桌面 Agent</option>
+      <option value="bot">BOT</option>
+      <option value="platform">平台 / 框架</option>
+    </select>
+  </div>
+  <div class="count" id="countText">显示全部 69 条</div>
+
+  <section id="sec-model">
+    <h2>第一层 · 模型（大脑）18 条</h2>
+    <p class="small">负责想：规划、推理、工具调用。「Agent 分」为 Agentic Index，越高越能自己走完多步任务；价格为输出侧美元 / 百万 token。先国外后国内，各自按分数降序。</p>
+    <table>
+      <thead><tr><th>地区</th><th>名称</th><th>厂商</th><th>Agent 分</th><th>输出价</th><th>收费</th><th>国内访问</th><th>简介</th></tr></thead>
+      <tbody id="tbody-model"></tbody>
+    </table>
+  </section>
+
+  <section id="sec-desktop">
+    <h2>第二层 · 桌面 Agent（手脚）18 条</h2>
+    <p class="small">在电脑上操作：开浏览器、点 App、改仓库、跑终端，把想好的事真正做完。国外 9 条 + 国内 9 条，先国外后国内。</p>
+    <table>
+      <thead><tr><th>地区</th><th>名称</th><th>厂商</th><th>收费</th><th>国内访问</th><th>简介</th></tr></thead>
+      <tbody id="tbody-desktop"></tbody>
+    </table>
+  </section>
+
+  <section id="sec-bot">
+    <h2>第三层 · BOT（嘴巴）27 条</h2>
+    <p class="small">在微信 / 网页 / App 里接待人：答问、接单、陪聊，是普通人最先接触到的那一层。国外 14 条 + 国内 13 条，先国外后国内。</p>
+    <table>
+      <thead><tr><th>地区</th><th>名称</th><th>厂商</th><th>收费</th><th>国内访问</th><th>简介</th></tr></thead>
+      <tbody id="tbody-bot"></tbody>
+    </table>
+  </section>
+
+  <section id="sec-platform">
+    <h2>补充 · 平台 / 框架 6 条</h2>
+    <p class="small">63 条主表之外的开发框架与企业平台，单独补充。注：DeepSeek Harness 兼具框架属性，同时见桌面 Agent 国内表。</p>
+    <table>
+      <thead><tr><th>地区</th><th>名称</th><th>厂商</th><th>收费</th><th>国内访问</th><th>简介</th></tr></thead>
+      <tbody id="tbody-platform"></tbody>
+    </table>
+  </section>
+
+  <h2>发展简记</h2>
+  <p>2023 年 AutoGPT 爆火，自主任务循环概念出圈；2024 年 Claude / GPT 推出 Computer Use，开始操作电脑；2025 年上半年 Manus 出现，通用 Agent 产品化，Deep Research 成为标配能力；2025–2026 年 Claude Code / Cursor / Devin 争夺开发者；2026 年单 Agent 向多智能体协作演进。</p>
+  <p>怎么理解三层：同一个模型可以变成三种形态，差别在「壳」——装进 IDE 就是桌面 Agent，装进微信公众号就是 BOT，裸着走 API 就是模型本身。选型时先定形态，再挑大脑，别拿 BOT 的体验去评判模型的上限。</p>
+
+  <h2>怎么选（给你的版本）</h2>
+  <p><strong>写代码 / 改项目：</strong>Claude Code + Claude Sonnet 5.5（$10 档，够用）——工程口碑第一的大脑配最顺手的桌面手脚。</p>
+  <p><strong>批量跑脚本：</strong>DeepSeek V4.1 Flash（$0.70）——比旗舰便宜约 20 倍，量大管饱，函数调用够扎实。</p>
+  <p><strong>长文档 / 投标：</strong>Kimi K3.1 Pro 或 Gemini 4 Neon——一个国内分数最高、长上下文见长；一个全球分数第一。</p>
+  <p><strong>店铺客服 BOT：</strong>扣子 Coze——免费起步，零代码，能直接发到网页 / 微信。</p>
+  <p><strong>给客户交付：</strong>Dify 私有化——开源自建，数据不出内网，交付时说得清、查得明。</p>
+
+  <h2>给 GIS / 开发者的一点选型建议</h2>
+  <p><strong>日常编码：</strong>Claude Code / Cursor 打主力，TRAE / Qoder 作国产备选，处理 ArcGIS API、OpenLayers、GeoServer 代码效率提升最明显。<strong>搭行业 BOT：</strong>用 Dify 或扣子接 Qwen / DeepSeek，做自然资源、测绘规范问答与项目资料知识库，可私有化部署。<strong>自动化制图 / 数据处理：</strong>关注能调用工具链的 Agent（函数调用 + MCP），让模型编排 GDAL、ArcPy、Python 脚本，而非只生成文本。</p>
+  <p><strong>避坑提醒：</strong>Agent 的「演示效果」和「稳定交付」差距很大，选型务必用自己的真实任务压测 10–20 个用例；涉及政务、测绘涉密数据时，优先选可私有化、数据不出内网的开源模型 + 本地平台；国外产品注意网络与合规，Manus、Devin 等国内不能直连，国内同类活优先看国产桌面 Agent；价格变化快，本页价格仅作量级参考，请以各官网当日为准。</p>
+
+  <footer>
+    <p>数据来源：Agentic Index（llmbenchmark.ai，2026-12-07）、DataLearner Agent 榜（12-04）、IDC 中国智能体平台份额、公开报道。63 条主数据按来源表整理，另补充平台 / 框架 6 条，共 69 条。产品迭代极快，功能描述以各官方最新发布为准。</p>
+  </footer>
+</div>
+
+<script>
+var MODELS=[
+ ["Gemini 4 Neon","Google","global",85.7,"15","全球 Agent 分第一，国外模型分数天花板，驱动 Gemini 产品线与 Antigravity 等 Agent 形态。"],
+ ["Claude Fable 5.2","Anthropic","global",85.4,"40","Anthropic 旗舰线，多步任务与长程执行能力顶尖，价格也站在第一梯队。"],
+ ["Claude Opus 5.5","Anthropic","global",82.0,"20","Claude 家族主力旗舰，代码、长文档与复杂推理的口碑担当。"],
+ ["GPT-6.2 Astra","OpenAI","global",81.4,"40","OpenAI Astra 线旗舰，驱动 ChatGPT 与其 Agent 模式的上限。"],
+ ["GPT-6 Astra","OpenAI","global",80.6,"50","Astra 线高价档，分数略低于 6.2 Astra，价格却是全表最高。"],
+ ["Claude Sonnet 5.5","Anthropic","global",77.8,"10","分数接近旗舰、价格只有一半，是「怎么选」里写代码场景的推荐大脑（性价比之选）。"],
+ ["GPT-6.2 Sol","OpenAI","global",76.2,"10","与 Sonnet 5.5 同价位、同分数段的 OpenAI 选项，通用任务均衡。"],
+ ["Grok 4.7","xAI","global",43.7,"6","分数不在第一梯队，但接 X 平台实时信息，是 Grok Build 与 Grok Bot 的大脑。"],
+ ["Mistral Large 4","Mistral AI","global",27.5,"2.1","欧洲代表，分数偏低但便宜、合规向，Le Chat 与可私有化部署是其主场。"],
+ ["Kimi K3.1 Pro","月之暗面","cn",65.3,"10","国内模型 Agent 分最高，长上下文读长文档见长，长文档 / 投标场景的推荐大脑。"],
+ ["Qwen4 Max","阿里巴巴","cn",61.9,"4.3","阿里旗舰档，分数国内第二，价格不到 Kimi 的一半，通义系产品的顶配大脑。"],
+ ["MiniMax M4","MiniMax","cn",58.7,"3.1","分数稳居国内前三，长上下文与多模态见长，海螺 AI 背后的模型线。"],
+ ["GLM 5.4","智谱 AI","cn",50.6,"4.4","智谱旗舰档，AutoGLM 的大脑，视觉 GUI 理解积累深。"],
+ ["MiMo-V2.6-Pro","小米","cn",48.6,"0.87","分数接近 50 分，价格却不到 1 美元，小米这条线主打便宜能打。"],
+ ["DeepSeek V4.1 Flash","深度求索","cn",47.3,"0.70","Flash 快速线：速度快、成本低、函数调用扎实，是批量跑脚本与工具默认干活的性价比大脑。"],
+ ["GLM 5.3 Flash","智谱 AI","cn",41.4,"0.50","智谱的 Flash 低价线，半美元一百万 token，适合走量的轻任务。"],
+ ["Qwen4 35B A3B","阿里巴巴","cn",34.8,"0.36","全表最便宜的模型，且开源可自部署——分数不高，但私有化场景它几乎没对手。"],
+ ["Xing4.1-Preview","中国电信","cn",null,"平台计","中国电信的星辰系预览版，按平台计价、无公开 Agent 分，运营商系模型的代表。"]
+];
+var DESKTOP=[
+ ["WorkBuddy","腾讯","cn","办公 + 代码 + 设计全场景，100+ 领域专家，可接第三方工具，国内桌面端月访问第一（2,097 万），最成熟。适合职场办公全场景。"],
+ ["豆包工作","字节跳动","cn","文档 / 会议 / 项目全链路，和飞书深度打通。适合飞书重度团队。"],
+ ["千问办公","阿里巴巴","cn","整合 QoderWork / 悟空 / MuleRun，适配钉钉组织。适合钉钉组织内办公。"],
+ ["百度搭子","百度","cn","检索 + 长报告，吃搜索生态。适合查资料写长报告。"],
+ ["AutoGLM","智谱 AI","cn","真·操作：自己开浏览器、点 APP、完成预订。适合需要真点真订的任务。"],
+ ["TRAE / Qoder","字节跳动 / 阿里","cn","编码 IDE 型 Agent（对标 Cursor），国产平替，中英文开发都友好。"],
+ ["实在 Agent","实在智能","cn","RPA 出身，擅长操作传统业务系统。适合老系统流程自动化。"],
+ ["Kimi 桌面端","月之暗面","cn","超长文档阅读 + 轻量执行，K3.1 Pro 大脑加持。适合读长文档顺手干活。"],
+ ["DeepSeek Harness（dsh）","DeepSeek","cn","DeepSeek 2026年8月开源的 Agent Harness，MIT 开源，开发者预览版；“一切皆插件”，模型、工具、Agent Loop、UI 都可替换；npx @deepseek-ai/dsh web 可在本地起 Web 界面（127.0.0.1:3080），读写文件、执行命令、维护计划，可接 DeepSeek 或其他模型；既是可直接用的 Coding Agent，也是可组装的底层框架。"],
+ ["Claude Code / Desktop","Anthropic","global","改仓库、跑终端、长任务编码，工程界口碑第一，写代码最强。适合专业开发者主力。"],
+ ["ChatGPT 桌面 + Agent 模式","OpenAI","global","通用任务、Computer Use、Deep Research。适合通用任务与调研。"],
+ ["Gemini Antigravity","Google","global","IDE 形态 Agent，浏览器任务 95.6% 最强，Gemini 4 Neon 大脑。适合浏览器密集型任务。"],
+ ["Cursor","Anysphere","global","AI 编辑器，多文件重构最顺手，多模型可切换。适合日常开发提效首选。"],
+ ["Windsurf","Codeium","global","Agent 优先的 IDE，Cascade 多步流程，感知上下文连续干活。适合 Cursor 之外的另一主力。"],
+ ["Manus","Manus（中国团队出海）","global","端到端交付：做表、做网页、做调研。注：官方屏蔽大陆访问，国内不能直连。适合整包交付（需海外网络）。"],
+ ["Genspark","Genspark","global","多子 Agent 并行搜索 + 生成，产出文档 / 幻灯片。适合并行调研与内容生成。"],
+ ["Grok Build","xAI","global","编码 Agent，接 X 实时信息是优势，Grok 4.7 大脑。适合需要实时信息的编码任务。"],
+ ["Devin","Cognition","global","云端工程师，接 GitHub issue 自己干。注：国内访问需海外网络，注册与支付门槛高。适合外包式开发。"]
+];
+var BOTS=[
+ ["扣子 Coze","字节跳动","cn","零代码搭 Bot，800+ 插件，一键发布到微信 / 飞书 / 网页，公有云份额第一。适合店铺客服 BOT 首选。"],
+ ["文心智能体","百度","cn","零代码搭建，吃百度搜索流量分发。适合吃搜索流量的 BOT。"],
+ ["腾讯元器","腾讯","cn","公众号智能体，一键授权、矩阵号发布。适合公众号矩阵运营。"],
+ ["百炼 Agent","阿里巴巴","cn","企业级，Agent Store 100+ 模板，打通钉钉。适合企业级 BOT 搭建。"],
+ ["腾讯云 ADP","腾讯","cn","企业 AgentOps，打通微信 / 企微 / 腾讯会议。适合腾讯生态企业客户。"],
+ ["讯飞星辰","科大讯飞","cn","教育 / 政务场景，语音技术底子。适合教育与政务 BOT。"],
+ ["智谱清言 / 豆包 / 元宝","各家","cn","各家 C 端通用助手（自带 Bot 商店），开箱即用。适合个人日常问答。"],
+ ["钉钉 / 企微 / 飞书机器人","渠道型","cn","渠道型：把 Agent 装进办公群，贴合现有工作流。适合团队群内助手。"],
+ ["DeepSeek App","DeepSeek","cn","官方门面，便宜模型的消费端入口，免费额度大方。适合个人免费问答。"],
+ ["通义千问 App","阿里巴巴","cn","Qwen 系官方入口，接夸克 / 钉钉。适合阿里生态用户。"],
+ ["文小言","百度","cn","C 端助手，吃百度搜索，问答带来源。适合搜索型问答。"],
+ ["讯飞星火","科大讯飞","cn","语音交互强，教育硬件生态。适合语音与教育场景。"],
+ ["天工","昆仑万维","cn","通用助手 + 搜索，Agent 模式较早。适合搜索 + 创作一体。"],
+ ["ChatGPT GPTs","OpenAI","global","自建 GPT，可发布商店，生态最大。适合快速做一个专属 GPT。"],
+ ["Claude Projects / Skills","Anthropic","global","项目级上下文 + 技能包，长上下文装知识库。适合团队知识库助手。"],
+ ["Gemini Gems","Google","global","自定义 Gemini，接 Google Workspace。适合 Google 办公用户。"],
+ ["Copilot Studio","微软","global","企业 Bot，接 Teams / Power Platform。适合微软生态企业。"],
+ ["Poe","Quora","global","多模型 Bot 聚合，可自建并收费。适合一个入口试多家模型。"],
+ ["Character.AI","Character","global","角色型对话 Bot，人设与陪伴向。适合角色对话与陪伴。"],
+ ["Telegram / Discord Bot","渠道型","global","渠道型：API 最简单、无审核（国内需代理）。适合开发者快速上线 Bot。"],
+ ["Dify / n8n","开源","global","自建 Bot 平台，可私有化，接任意模型，工作流编排强。适合给客户交付（数据不出内网）。"],
+ ["Grok / Grok Bot","xAI","global","Web / App 聊天；Grok Bot 是常驻型 Agent——一组「AI 同事」共享一台云端电脑，可以持续干活。适合持续干活的 AI 同事。"],
+ ["Muse","Meta","global","个人 AI Agent 独立 App（iOS / Android / AI 眼镜），可授权代办事务，与内嵌社交的 Meta AI 是两个产品。适合个人事务代办。"],
+ ["Meta AI","Meta","global","内嵌 IG / FB / Messenger / WhatsApp 的对话助手，触达面最大。适合社交场景随手问。"],
+ ["Perplexity","Perplexity AI","global","搜索型 Bot，答案带引用，调研最快。适合查资料、做调研。"],
+ ["Copilot（消费版）","微软","global","Windows / Office 内置助手，系统级入口。适合 Windows 用户随手用。"],
+ ["Le Chat","Mistral AI","global","欧洲合规向，模型可私有化，数据主权友好。适合欧洲市场与合规场景。"]
+];
+var PLATFORMS=[
+ ["LangChain / LangGraph","LangChain","global","最流行的 LLM 应用开发框架，LangGraph 专攻有状态、可控的 Agent 工作流，是无数 Agent 产品的底层工具链。适合开发者自建 Agent。"],
+ ["AutoGPT / CrewAI","开源社区","global","AutoGPT 让「自主 Agent」概念出圈；CrewAI 主打角色分工的多智能体协作，两者都是理解 Agent 范式演进的必看项目。适合学习与原型验证。"],
+ ["Microsoft Copilot + AutoGen","Microsoft","global","Copilot 嵌入 Office / Windows / GitHub，Copilot Studio 供企业低代码搭 BOT；开源框架 AutoGen 是多智能体协作的代表作。适合企业办公与团队协作。"],
+ ["Salesforce Agentforce","Salesforce","global","企业级 Agent 平台代表，把智能体嵌入 CRM，做客服、销售、营销自动化，是 ToB Agent 落地的标杆。适合大企业数字化。"],
+ ["FastGPT","开源社区","cn","国产开源知识库问答与工作流平台，专注 RAG + 可视化编排，被大量中小企业用于客服与内部知识 BOT 私有化部署。适合企业知识库 BOT。"],
+ ["OpenBot","CopilotKit","global","MIT 开源自托管 AI 同事工作台模板，可搭和管理多个 Bot，团队级多 Bot 治理，记忆层单独授权不开源，与 Hermes 重叠；收费否（开源免费自托管）。"]
+];
+var FEE={"Gemini 4 Neon": "是", "Claude Fable 5.2": "是", "Claude Opus 5.5": "是", "GPT-6.2 Astra": "是", "GPT-6 Astra": "是", "Claude Sonnet 5.5": "是", "GPT-6.2 Sol": "是", "Grok 4.7": "是", "Mistral Large 4": "是", "Kimi K3.1 Pro": "是", "Qwen4 Max": "是", "MiniMax M4": "是", "GLM 5.4": "是", "MiMo-V2.6-Pro": "是", "DeepSeek V4.1 Flash": "是", "GLM 5.3 Flash": "是", "Qwen4 35B A3B": "否", "Xing4.1-Preview": "是", "WorkBuddy": "否", "豆包工作": "否", "千问办公": "否", "百度搭子": "否", "AutoGLM": "否", "TRAE / Qoder": "否", "实在 Agent": "是", "Kimi 桌面端": "否", "DeepSeek Harness（dsh）": "否", "Claude Code / Desktop": "是", "ChatGPT 桌面 + Agent 模式": "是", "Gemini Antigravity": "否", "Cursor": "否", "Windsurf": "否", "Manus": "是", "Genspark": "否", "Grok Build": "是", "Devin": "是", "扣子 Coze": "否", "文心智能体": "否", "腾讯元器": "否", "百炼 Agent": "否", "腾讯云 ADP": "是", "讯飞星辰": "否", "智谱清言 / 豆包 / 元宝": "否", "钉钉 / 企微 / 飞书机器人": "否", "DeepSeek App": "否", "通义千问 App": "否", "文小言": "否", "讯飞星火": "否", "天工": "否", "ChatGPT GPTs": "否", "Claude Projects / Skills": "否", "Gemini Gems": "是", "Copilot Studio": "是", "Poe": "否", "Character.AI": "否", "Telegram / Discord Bot": "否", "Dify / n8n": "否", "Grok / Grok Bot": "否", "Muse": "否", "Meta AI": "否", "Perplexity": "否", "Copilot（消费版）": "否", "Le Chat": "否", "LangChain / LangGraph": "否", "AutoGPT / CrewAI": "否", "Microsoft Copilot + AutoGen": "否", "Salesforce Agentforce": "是", "FastGPT": "否", "OpenBot": "否"};
+var FEE_NOTE={"WorkBuddy": "免费版可用，付费版额度与功能更多。", "TRAE / Qoder": "有免费版 / 免费额度，付费版解锁更多用量。", "Cursor": "有免费版，付费版额度与功能更多。", "Windsurf": "有免费版，付费版额度更高。", "Genspark": "免费版可用，付费版额度更高。", "扣子 Coze": "免费起步，付费版扩容。", "百炼 Agent": "免费额度起步，付费版按量扩容。", "ChatGPT GPTs": "使用免费，自建并发布 GPT 需付费订阅。", "Claude Projects / Skills": "免费版可用（有限），付费版解锁完整功能。", "Poe": "免费版可用，付费版可订阅更多 Bot 与额度。", "Character.AI": "免费版可用，付费版有优先与增强功能。", "Perplexity": "免费版可用，付费版检索额度更高。", "Le Chat": "免费版可用，付费版面向企业与更高额度。", "Grok / Grok Bot": "免费版有限可用，付费版额度更高。", "Microsoft Copilot + AutoGen": "AutoGen 开源免费，Copilot 部分需付费许可。"};
+var ACCESS_YES={"Dify / n8n": 1, "LangChain / LangGraph": 1, "AutoGPT / CrewAI": 1, "OpenBot": 1};
+var ACCESS_NOTE={"TRAE / Qoder": "TRAE 分国内版与国际版，国内版可直接使用，国际版需海外网络。", "Cursor": "免费版国内可直接访问，但付费订阅需海外支付。", "Windsurf": "免费版国内可直接访问，但付费订阅需海外支付。", "Genspark": "免费版国内可直接访问，付费版需海外支付。", "Le Chat": "免费版国内可直接访问，付费版需海外支付。", "Dify / n8n": "开源可自部署，国内可直接部署使用；官方云服务需海外网络。", "LangChain / LangGraph": "开源框架，国内可通过包镜像安装使用。", "AutoGPT / CrewAI": "开源项目，国内可自行部署使用。", "OpenBot": "开源自托管，国内可自行部署使用。", "Microsoft Copilot + AutoGen": "其中 AutoGen 开源框架国内可用，Copilot 服务国内不可直接用。"};
+function feeOf(name){ return FEE[name]||'否'; }
+function accessOf(name, region){ if(ACCESS_YES[name]) return '是'; return region==='cn' ? '是' : '否'; }
+function withNote(name, intro){ var out=intro; var n=FEE_NOTE[name]; if(n) out+='（'+n+'）'; var a=ACCESS_NOTE[name]; if(a) out+='（'+a+'）'; return out; }
+function regionText(r){ return r==="cn" ? "国内" : "国外"; }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+function byRegion(rows){
+  var g=rows.filter(function(m){return m[2]==='global';});
+  var c=rows.filter(function(m){return m[2]==='cn';});
+  return g.concat(c);
+}
+function renderModels(){
+  document.getElementById('tbody-model').innerHTML = byRegion(MODELS).map(function(m){
+    var intro=withNote(m[0], m[5]);
+    var search=(m[0]+" "+m[1]+" "+intro).toLowerCase();
+    return '<tr data-region="'+m[2]+'" data-search="'+esc(search)+'"><td class="region">'+regionText(m[2])+'</td><td>'+esc(m[0])+'</td><td>'+esc(m[1])+'</td><td class="num">'+(m[3]===null?"—":m[3].toFixed(1))+'</td><td class="num">'+esc(m[4])+'</td><td class="fee">'+feeOf(m[0])+'</td><td class="access">'+accessOf(m[0], m[2])+'</td><td>'+esc(intro)+'</td></tr>';
+  }).join('');
+}
+function renderSimple(id, rows){
+  document.getElementById(id).innerHTML = byRegion(rows).map(function(m){
+    var intro=withNote(m[0], m[3]);
+    var search=(m[0]+" "+m[1]+" "+intro).toLowerCase();
+    return '<tr data-region="'+m[2]+'" data-search="'+esc(search)+'"><td class="region">'+regionText(m[2])+'</td><td>'+esc(m[0])+'</td><td>'+esc(m[1])+'</td><td class="fee">'+feeOf(m[0])+'</td><td class="access">'+accessOf(m[0], m[2])+'</td><td>'+esc(intro)+'</td></tr>';
+  }).join('');
+}
+function mergeRegions(tbody){
+  var rows=Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var i=0;
+  while(i<rows.length){
+    var cell=rows[i].querySelector('.region');
+    if(rows[i].style.display==='none'){ if(cell){cell.style.display='none';cell.rowSpan=1;} i++; continue; }
+    var region=rows[i].dataset.region;
+    var run=[rows[i]];
+    var j=i+1;
+    while(j<rows.length && rows[j].style.display!=='none' && rows[j].dataset.region===region){ run.push(rows[j]); j++; }
+    run.forEach(function(tr,idx){
+      var c=tr.querySelector('.region');
+      if(!c) return;
+      if(idx===0){ c.style.display=''; c.rowSpan=run.length; }
+      else { c.style.display='none'; c.rowSpan=1; }
+    });
+    i=j;
+  }
+}
+function mergeAll(){
+  ['tbody-model','tbody-desktop','tbody-bot','tbody-platform'].forEach(function(id){
+    mergeRegions(document.getElementById(id));
+  });
+}
+renderModels();
+renderSimple('tbody-desktop', DESKTOP);
+renderSimple('tbody-bot', BOTS);
+renderSimple('tbody-platform', PLATFORMS);
+mergeAll();
+var SECTIONS=[['sec-model','model'],['sec-desktop','desktop'],['sec-bot','bot'],['sec-platform','platform']];
+function applyFilter(){
+  var q=document.getElementById('q').value.trim().toLowerCase();
+  var region=document.getElementById('regionSel').value;
+  var type=document.getElementById('typeSel').value;
+  var visible=0;
+  SECTIONS.forEach(function(pair){
+    var sec=document.getElementById(pair[0]);
+    var typeOk = type==='all' || type===pair[1];
+    var any=false;
+    sec.querySelectorAll('tbody tr').forEach(function(tr){
+      var okR = region==='all' || tr.dataset.region===region;
+      var okQ = !q || tr.dataset.search.indexOf(q)>-1;
+      var show = typeOk && okR && okQ;
+      tr.style.display = show ? '' : 'none';
+      if(show){ visible++; any=true; }
+    });
+    sec.style.display = any ? '' : 'none';
+  });
+  mergeAll();
+  document.getElementById('countText').textContent = '当前显示 '+visible+' 条'+(q?' · 关键词「'+q+'」':'');
+}
+document.getElementById('q').addEventListener('input',applyFilter);
+document.getElementById('regionSel').addEventListener('change',applyFilter);
+document.getElementById('typeSel').addEventListener('change',applyFilter);
+</script>
+</body>
+</html>
