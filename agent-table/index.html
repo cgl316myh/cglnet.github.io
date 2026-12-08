@@ -186,6 +186,46 @@ footer{margin-top:32px;font-size:13px;color:var(--muted)}
     <p>Token 中转站比价/购买入口：<a href="https://tokenprice.cc/" target="_blank" rel="noopener" style="color:var(--blue)">tokenprice.cc</a></p>
   </section>
 
+  <section id="sec-magpie-free">
+    <h2>通过 Magpie 中转后免费调用的模型</h2>
+    <p class="small">Magpie 本地网关 127.0.0.1:3425，把各免费渠道聚到一起，Agent / 客户端只连 Magpie 即可换模型；免费额度、限速、有效期以上游实时目录为准。</p>
+    <table aria-label="通过 Magpie 中转后免费调用的模型表">
+      <thead><tr><th>模型</th><th>免费中转站 / 渠道</th><th>Magpie 里模型 ID / 接入方式</th><th>备注</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>DeepSeek V4.1 Flash</td>
+          <td>WorkBuddy AI（国际版）</td>
+          <td>经 Magpie 的 WorkBuddy 插件接入，老A Magpie 127.0.0.1:3425</td>
+          <td>2026-12-06 实测国际版 deepseek-v4.1-flash 限免，倍率 x0.00，活动结束免费角标消失</td>
+        </tr>
+        <tr>
+          <td>DeepSeek V4.1 Flash</td>
+          <td>TokenRouter（<a href="https://www.tokenrouter.com/console" target="_blank" rel="noopener" style="color:var(--blue)">控制台</a>）</td>
+          <td>模型 ID deepseek/deepseek-v4.1-flash-1017-free，Base URL https://api.tokenrouter.com/v1</td>
+          <td>输入输出均 $0，感恩节限时、无结束日期、限速，须用准确的 -free 模型 ID</td>
+        </tr>
+        <tr>
+          <td>DeepSeek V4.1 Flash</td>
+          <td>OpenCode Zen（经 Magpie）</td>
+          <td>opencode-zen/deepseek-v4.1-flash-free</td>
+          <td>Magpie 添加 OpenCode Zen 供应商后接入</td>
+        </tr>
+        <tr>
+          <td>GLM-5.3-Flash</td>
+          <td>OpenCode Zen（经 Magpie）</td>
+          <td>opencode-zen/glm-5.3-flash-free</td>
+          <td>Magpie 添加 OpenCode Zen 供应商后接入</td>
+        </tr>
+        <tr>
+          <td>hy4-flash</td>
+          <td>WorkBuddy AI（国际版 / 国内版）</td>
+          <td>经 Magpie 的 WorkBuddy 插件接入</td>
+          <td>2026-12-06 实测两版均限免，以实时目录为准</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
   <section id="sec-model">
     <h2>第一层 · 模型（大脑）18 条</h2>
     <p class="small">负责想：规划、推理、工具调用。「Agent 分」为 Agentic Index，越高越能自己走完多步任务；价格为输出侧美元 / 百万 token。先国外后国内，各自按分数降序。<span class="common-note">红色★为常用/重要，已置于表顶。</span></p>
