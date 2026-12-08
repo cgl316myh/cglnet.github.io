@@ -70,7 +70,7 @@ footer{margin-top:32px;font-size:13px;color:var(--muted)}
 
   <section id="sec-model">
     <h2>第一层 · 模型（大脑）18 条</h2>
-    <p class="small">负责想：规划、推理、工具调用。「Agent 分」为 Agentic Index，越高越能自己走完多步任务；价格为输出侧美元 / 百万 token。先国外后国内，各自按分数降序。<span class="common-note">红色 ★ 为常用 / 重要，已置于表顶。</span></p>
+    <p class="small">负责想：规划、推理、工具调用。「Agent 分」为 Agentic Index，越高越能自己走完多步任务；价格为输出侧美元 / 百万 token。先国外后国内，各自按分数降序。<span class="common-note">红色★为常用/重要，已置于表顶。</span></p>
     <table>
       <thead><tr><th>地区</th><th>名称</th><th>厂商</th><th>Agent 分</th><th>输出价</th><th>收费</th><th>国内访问</th><th>简介</th></tr></thead>
       <tbody id="tbody-model"></tbody>
@@ -79,7 +79,7 @@ footer{margin-top:32px;font-size:13px;color:var(--muted)}
 
   <section id="sec-desktop">
     <h2>第二层 · 桌面 Agent（手脚）18 条</h2>
-    <p class="small">在电脑上操作：开浏览器、点 App、改仓库、跑终端，把想好的事真正做完。国外 9 条 + 国内 9 条，先国外后国内。<span class="common-note">红色 ★ 为常用 / 重要，已置于表顶。</span></p>
+    <p class="small">在电脑上操作：开浏览器、点 App、改仓库、跑终端，把想好的事真正做完。国外 9 条 + 国内 9 条，先国外后国内。<span class="common-note">红色★为常用/重要，已置于表顶。</span></p>
     <table>
       <thead><tr><th>地区</th><th>名称</th><th>厂商</th><th>收费</th><th>国内访问</th><th>简介</th></tr></thead>
       <tbody id="tbody-desktop"></tbody>
@@ -88,7 +88,7 @@ footer{margin-top:32px;font-size:13px;color:var(--muted)}
 
   <section id="sec-bot">
     <h2>第三层 · BOT（嘴巴）27 条</h2>
-    <p class="small">在微信 / 网页 / App 里接待人：答问、接单、陪聊，是普通人最先接触到的那一层。国外 14 条 + 国内 13 条，先国外后国内。<span class="common-note">红色 ★ 为常用 / 重要，已置于表顶。</span></p>
+    <p class="small">在微信 / 网页 / App 里接待人：答问、接单、陪聊，是普通人最先接触到的那一层。国外 14 条 + 国内 13 条，先国外后国内。<span class="common-note">红色★为常用/重要，已置于表顶。</span></p>
     <table>
       <thead><tr><th>地区</th><th>名称</th><th>厂商</th><th>收费</th><th>国内访问</th><th>简介</th></tr></thead>
       <tbody id="tbody-bot"></tbody>
@@ -231,7 +231,7 @@ function orderedRows(rows, commonList){
   return top.concat(rest);
 }
 function nameHtml(name, common){
-  if(common) return '<span class="common-name">'+esc(name)+'</span> <span class="common-star">★常用</span>';
+  if(common) return '<span class="common-star">★</span><span class="common-name">'+esc(name)+'</span>';
   return esc(name);
 }
 function renderModels(){
