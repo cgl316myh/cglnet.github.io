@@ -74,6 +74,7 @@
   .model-sub,.third-sub{display:block;color:var(--muted);font-size:13px;font-weight:400;white-space:normal;margin-top:2px}
   .link-cell a{font-size:13px;font-weight:500;letter-spacing:.01em;word-break:break-all;text-decoration:none;border-bottom:1px solid currentColor}
   .common.wrap-ok{white-space:normal}
+  .strike{text-decoration:line-through;text-decoration-thickness:2px}
   .dash{color:var(--faint)}
   .badge{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12.5px;font-weight:700;white-space:nowrap}
   .badge.rec{background:var(--red);color:#fff}
@@ -159,58 +160,58 @@
           <td data-label="备注"><span class="badge alt">备选</span><span class="note-text">商家8724 断货时用这一家</span></td>
         </tr>
         <tr data-cat="coding">
-          <td data-label="功能内容"><span class="func">编码 · 终端</span></td>
+          <td data-label="功能内容"><span class="func">编码 · 操作电脑</span></td>
           <td data-label="费用"><span class="fee free">免费</span></td>
           <td data-label="Agent"><span class="common"><span class="star">★</span>Claude Code</span></td>
           <td data-label="模型"><span class="common"><span class="star">★</span>DeepSeek V4.1 Flash</span><span class="model-sub">经 Magpie 线调用；也可切 Claude Opus 5.5</span></td>
           <td data-label="第三方软件/中转站"><span class="plain-name">Magpie 网关</span><span class="third-sub">老A 本地 127.0.0.1:3425，WorkBuddy 免费线供能</span></td>
           <td data-label="购买链接"><span class="dash">—</span></td>
-          <td data-label="备注"><span class="note-text">常用。全局已切 Magpie 网关，终端 / 对话都走这条线</span></td>
+          <td data-label="备注"><span class="note-text">常用。更擅长操作电脑，可操作 CAD、PS 等；全局已切 Magpie 网关，终端 / 对话都走这条线</span></td>
         </tr>
         <tr data-cat="coding">
           <td data-label="功能内容"><span class="func">编码 · 前沿</span></td>
           <td data-label="费用"><span class="fee free">免费</span></td>
-          <td data-label="Agent"><span class="common"><span class="star">★</span>Gemini Antigravity</span></td>
+          <td data-label="Agent"><span class="common strike"><span class="star">★</span>Gemini Antigravity</span></td>
           <td data-label="模型"><span class="common"><span class="star">★</span>Gemini 4 Neon</span></td>
           <td data-label="第三方软件/中转站"><span class="dash">—</span></td>
           <td data-label="购买链接"><span class="dash">—</span></td>
-          <td data-label="备注"><span class="note-text">常用。现号为学生 / 促销渠道 AI Pro，Antigravity 里 Neon 灰置、仅 Hydrogen 可选</span></td>
+          <td data-label="备注"><span class="note-text">需要一定的技术，国内不好用。现号为学生 / 促销渠道 AI Pro，Antigravity 里 Neon 灰置、仅 Hydrogen 可选</span></td>
         </tr>
         <tr data-cat="coding">
-          <td data-label="功能内容"><span class="func">编码 / 杂活</span></td>
+          <td data-label="功能内容"><span class="func">杂项</span></td>
           <td data-label="费用"><span class="fee free">免费</span></td>
           <td data-label="Agent"><span class="common"><span class="star">★</span>WorkBuddy</span></td>
           <td data-label="模型"><span class="common"><span class="star">★</span>DeepSeek V4.1 Flash</span><span class="model-sub">自带免费模型</span></td>
           <td data-label="第三方软件/中转站"><span class="dash">—</span><span class="third-sub">同时是 Magpie 的供能源头</span></td>
           <td data-label="购买链接"><span class="dash">—</span></td>
-          <td data-label="备注"><span class="note-text">常用。杂活主力之一</span></td>
+          <td data-label="备注"><span class="note-text">常用。只做杂项，不做编程</span></td>
         </tr>
         <tr data-cat="coding">
-          <td data-label="功能内容"><span class="func">编码 / 杂活</span></td>
+          <td data-label="功能内容"><span class="func">简单编程 · 操作电脑</span></td>
           <td data-label="费用"><span class="fee free">免费</span></td>
           <td data-label="Agent"><span class="common wrap-ok"><span class="star">★</span>DeepSeek Harness（dsh）</span></td>
           <td data-label="模型"><span class="common"><span class="star">★</span>DeepSeek V4.1 Flash</span></td>
           <td data-label="第三方软件/中转站"><span class="dash">—</span><span class="third-sub">MIT 开源，一切皆插件，本地 127.0.0.1:3080</span></td>
           <td data-label="购买链接"><span class="dash">—</span></td>
-          <td data-label="备注"><span class="note-text">常用。杂活主力之一</span></td>
+          <td data-label="备注"><span class="note-text">常用。可操作 CAD、PS 等，操作电脑不如 Claude Code 顺手</span></td>
         </tr>
         <tr data-cat="chat">
           <td data-label="功能内容"><span class="func">对话 / 创作</span></td>
-          <td data-label="费用"><span class="fee">按订阅</span></td>
+          <td data-label="费用"><span class="fee free">免费</span></td>
           <td data-label="Agent"><span class="common"><span class="star">★</span>Muse</span><span class="model-sub">BOT</span></td>
           <td data-label="模型"><span class="common"><span class="star">★</span>Claude Opus 5.5</span></td>
           <td data-label="第三方软件/中转站"><span class="dash">—</span></td>
           <td data-label="购买链接"><span class="dash">—</span></td>
-          <td data-label="备注"><span class="note-text">常用 BOT。长文、推理、写方案</span></td>
+          <td data-label="备注"><span class="note-text">常用 BOT。目前是免费的。长文、推理、写方案</span></td>
         </tr>
         <tr data-cat="chat">
           <td data-label="功能内容"><span class="func">对话 / 通用</span></td>
-          <td data-label="费用"><span class="fee">按订阅</span></td>
+          <td data-label="费用"><span class="fee free">免费</span></td>
           <td data-label="Agent"><span class="common"><span class="star">★</span>ChatGPT</span><span class="model-sub">桌面 Agent + BOT 双入口</span></td>
           <td data-label="模型"><span class="common"><span class="star">★</span>GPT-6 Astra</span></td>
           <td data-label="第三方软件/中转站"><span class="dash">—</span></td>
           <td data-label="购买链接"><span class="dash">—</span></td>
-          <td data-label="备注"><span class="note-text">常用。通用问答与 Agent 任务</span></td>
+          <td data-label="备注"><span class="note-text">常用。免费够用了。通用问答与 Agent 任务</span></td>
         </tr>
         <tr data-cat="chat">
           <td data-label="功能内容"><span class="func">对话 / 随手问</span></td>
