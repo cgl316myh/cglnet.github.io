@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>常用组合</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2rem}
+  body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  :root{
+    --bg:#f4f5f7; --surface:#ffffff; --surface2:#f8f9fb; --ink:#16181d; --muted:#5d6675; --faint:#8a94a6;
+    --line:#dde1e8; --line-strong:#c9cfda; --head-bg:#12151c; --head-ink:#f2f4f7;
+    --red:#d92d20; --red-bg:#fef3f2; --red-line:#f3b8b2;
+    --blue:#175cd3; --green:#027a48; --green-bg:#ecfdf3; --amber:#b54708; --amber-bg:#fffaeb;
+    --chip-bg:#eef1f5; --shadow:0 1px 2px rgba(16,24,40,.05),0 8px 24px rgba(16,24,40,.05);
+    color-scheme:light dark;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#0e1013; --surface:#17191f; --surface2:#1c1f27; --ink:#eceef2; --muted:#a6adbb; --faint:#7d8698;
+      --line:#2a2e39; --line-strong:#3a4052; --head-bg:#0a0b0e; --head-ink:#f2f4f7;
+      --red:#ff6b5e; --red-bg:#2b1715; --red-line:#5c2b26;
+      --blue:#84adff; --green:#32d583; --green-bg:#0d2b1e; --amber:#fdb022; --amber-bg:#2e2107;
+      --chip-bg:#222633; --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-size:15px;line-height:1.55}
+  a{color:var(--blue)}
+  .wrap{max-width:1280px;margin:0 auto;padding:28px 20px 40px}
+  /* header */
+  .top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px;margin-bottom:18px}
+  h1{font-size:32px;line-height:1.15;font-weight:900;letter-spacing:-.02em;margin:0}
+  .sub{color:var(--muted);margin:8px 0 0;max-width:640px;font-size:14.5px}
+  .sub b{color:var(--ink)}
+  .stats{display:flex;flex-wrap:wrap;gap:8px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 14px;box-shadow:var(--shadow);white-space:nowrap}
+  .stat strong{font-family:"JetBrains Mono",monospace;font-size:18px;margin-right:5px}
+  .stat span{color:var(--muted);font-size:13px}
+  .stat.hot strong{color:var(--red)}
+  /* toolbar */
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 14px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 16px;min-height:36px;font:inherit;font-size:14px;font-weight:500;cursor:pointer}
+  .chip[aria-pressed="true"]{background:var(--head-bg);color:var(--head-ink);border-color:var(--head-bg)}
+  .search{flex:1 1 200px;min-width:180px}
+  .search input{width:100%;min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);padding:8px 14px;font:inherit;font-size:14.5px}
+  .search input:focus{outline:2px solid var(--blue);outline-offset:1px}
+  .legend{color:var(--muted);font-size:13px;margin:0 0 12px}
+  .legend .star{color:var(--red);font-weight:700}
+  /* table */
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+  table{width:100%;border-collapse:collapse;table-layout:fixed}
+  col.c-func{width:11%} col.c-fee{width:10%} col.c-agent{width:16%} col.c-model{width:17%} col.c-third{width:19%} col.c-link{width:14%} col.c-note{width:13%}
+  thead th{background:var(--head-bg);color:var(--head-ink);text-align:left;font-size:13.5px;font-weight:700;letter-spacing:.02em;padding:13px 14px;white-space:nowrap}
+  tbody td{padding:14px;border-top:1px solid var(--line);vertical-align:top;font-size:14.5px;overflow-wrap:anywhere}
+  tbody tr:first-child td{border-top:none}
+  tbody tr:hover{background:var(--surface2)}
+  tr.rec-row{background:var(--red-bg)}
+  tr.rec-row:hover{background:var(--red-bg)}
+  tr.rec-row td:first-child{box-shadow:inset 3px 0 0 var(--red)}
+  .func{font-weight:700;white-space:nowrap}
+  .fee{font-weight:700;white-space:nowrap}
+  .fee.free{color:var(--green)}
+  .common{color:var(--red);font-weight:700;white-space:nowrap}
+  .common .star{color:var(--red)}
+  .plain-name{font-weight:700;white-space:nowrap}
+  .model-sub,.third-sub{display:block;color:var(--muted);font-size:13px;font-weight:400;white-space:normal;margin-top:2px}
+  .link-cell a{font-size:13px;font-weight:500;letter-spacing:.01em;word-break:break-all;text-decoration:none;border-bottom:1px solid currentColor}
+  .common.wrap-ok{white-space:normal}
+  .dash{color:var(--faint)}
+  .badge{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12.5px;font-weight:700;white-space:nowrap}
+  .badge.rec{background:var(--red);color:#fff}
+  .badge.free{background:var(--green-bg);color:var(--green)}
+  .badge.alt{background:var(--amber-bg);color:var(--amber)}
+  .note-text{color:var(--muted);font-size:13.5px;display:block;margin-top:4px}
+  .empty{display:none;padding:36px 20px;text-align:center;color:var(--muted)}
+  /* notes */
+  .notes{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow)}
+  .notes h2{font-size:16px;margin:0 0 10px}
+  .notes ul{margin:0;padding-left:20px;color:var(--muted);font-size:14px}
+  .notes li+li{margin-top:6px}
+  .notes b{color:var(--ink)}
+  footer{color:var(--faint);font-size:13px;margin-top:16px}
+  /* mobile: table -> cards, no sideways scroll */
+  @media (max-width:760px){
+    .wrap{padding:20px 14px 32px}
+    h1{font-size:26px}
+    .card{background:transparent;border:none;box-shadow:none;overflow:visible}
+    table,tbody,tr,td{display:block;width:100%}
+    colgroup,thead{display:none}
+    tbody tr{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);margin-bottom:12px;padding:6px 2px}
+    tr.rec-row{border-color:var(--red-line)}
+    tbody td{border-top:none;padding:7px 14px 7px 112px;position:relative;display:block}
+    tbody td::before{content:attr(data-label);position:absolute;left:14px;top:9px;width:88px;color:var(--faint);font-size:12.5px;font-weight:700}
+    tbody td:first-child{box-shadow:none}
+    tr.rec-row td:first-child{box-shadow:none}
+    .func{white-space:normal}
+    .common,.plain-name{white-space:normal}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top">
+    <div>
+      <h1>常用组合</h1>
+      <p class="sub">把之前标红的常用模型、Agent、BOT 拼成的成套用法。主力编码就是第一行：<b>Cursor + 自身 Auto 模型 + Cursor续杯管家，36 元/月</b>。</p>
+    </div>
+    <div class="stats" aria-label="统计">
+      <div class="stat hot"><strong>11</strong><span>套组合</span></div>
+      <div class="stat"><strong>6</strong><span>常用模型</span></div>
+      <div class="stat"><strong>6</strong><span>常用 Agent</span></div>
+      <div class="stat"><strong>3</strong><span>常用 BOT</span></div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="chips" role="group" aria-label="按功能筛选">
+      <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+      <button class="chip" data-filter="coding" aria-pressed="false">编码</button>
+      <button class="chip" data-filter="chat" aria-pressed="false">对话 / BOT</button>
+      <button class="chip" data-filter="model" aria-pressed="false">模型直用</button>
+    </div>
+    <label class="search"><input id="q" type="search" placeholder="搜功能、Agent、模型、中转站…" aria-label="搜索组合"></label>
+  </div>
+  <p class="legend"><span class="star">★</span> 红色为之前标红的常用 / 重要项；第一行浅红底为首选推荐组合。</p>
+
+  <div class="card">
+    <table aria-label="常用组合表">
+      <colgroup><col class="c-func"><col class="c-fee"><col class="c-agent"><col class="c-model"><col class="c-third"><col class="c-link"><col class="c-note"></colgroup>
+      <thead>
+        <tr><th scope="col">功能内容</th><th scope="col">费用</th><th scope="col">Agent</th><th scope="col">模型</th><th scope="col">第三方软件 / 中转站</th><th scope="col">购买链接</th><th scope="col">备注</th></tr>
+      </thead>
+      <tbody id="rows">
+        <tr class="rec-row" data-cat="coding">
+          <td data-label="功能内容"><span class="func">编码</span></td>
+          <td data-label="费用"><span class="fee">36元/月</span></td>
+          <td data-label="Agent"><span class="common"><span class="star">★</span>Cursor</span></td>
+          <td data-label="模型">Auto<span class="model-sub">Cursor 自身 Auto 模型</span></td>
+          <td data-label="第三方软件/中转站"><span class="plain-name">Cursor续杯管家</span><span class="third-sub">商家8724，无感换号续用</span></td>
+          <td data-label="购买链接" class="link-cell"><a href="https://wzyp.cn/shop/9NW8O5U5" target="_blank" rel="noopener">wzyp.cn/shop/9NW8O5U5</a></td>
+          <td data-label="备注"><span class="badge rec">推荐</span><span class="note-text">主力编码组合，Auto 无限</span></td>
+        </tr>
+        <tr data-cat="coding">
+          <td data-label="功能内容"><span class="func">编码（备选）</span></td>
+          <td data-label="费用"><span class="fee">29.9元起</span></td>
+          <td data-label="Agent"><span class="common"><span class="star">★</span>Cursor</span></td>
+          <td data-label="模型">Auto / Composer 2.5 Fast</td>
+          <td data-label="第三方软件/中转站"><span class="plain-name">infinity 号池</span><span class="third-sub">插件 + 号池无感换号，100 个号 ¥29.9</span></td>
+          <td data-label="购买链接" class="link-cell"><a href="https://wzyp.cn/shop/cursor" target="_blank" rel="noopener">wzyp.cn/shop/cursor</a></td>
+          <td data-label="备注"><span class="badge alt">备选</span><span class="note-text">商家8724 断货时用这一家</span></td>
+        </tr>
+        <tr data-cat="coding">
+          <td data-label="功能内容"><span class="func">编码 · 终端</span></td>
+          <td data-label="费用"><span class="fee free">免费</span></td>
+          <td data-label="Agent"><span class="common"><span class="star">★</span>Claude Code</span></td>
+          <td data-label="模型"><span class="common"><span class="star">★</span>DeepSeek V4.1 Flash</span><span class="model-sub">经 Magpie 线调用；也可切 Claude Opus 5.5</span></td>
+          <td data-label="第三方软件/中转站"><span class="plain-name">Magpie 网关</span><span class="third-sub">老A 本地 127.0.0.1:3425，WorkBuddy 免费线供能</span></td>
+          <td data-label="购买链接"><span class="dash">—</span></td>
+          <td data-label="备注"><span class="note-text">常用。全局已切 Magpie 网关，终端 / 对话都走这条线</span></td>
+        </tr>
+        <tr data-cat="coding">
+          <td data-label="功能内容"><span class="func">编码 · 前沿</span></td>
+          <td data-label="费用"><span class="fee free">免费</span></td>
+          <td data-label="Agent"><span class="common"><span class="star">★</span>Gemini Antigravity</span></td>
+          <td data-label="模型"><span class="common"><span class="star">★</span>Gemini 4 Neon</span></td>
+          <td data-label="第三方软件/中转站"><span class="dash">—</span></td>
+          <td data-label="购买链接"><span class="dash">—</span></td>
+          <td data-label="备注"><span class="note-text">常用。现号为学生 / 促销渠道 AI Pro，Antigravity 里 Neon 灰置、仅 Hydrogen 可选</span></td>
+        </tr>
+        <tr data-cat="coding">
+          <td data-label="功能内容"><span class="func">编码 / 杂活</span></td>
+          <td data-label="费用"><span class="fee free">免费</span></td>
+          <td data-label="Agent"><span class="common"><span class="star">★</span>WorkBuddy</span></td>
+          <td data-label="模型"><span class="common"><span class="star">★</span>DeepSeek V4.1 Flash</span><span class="model-sub">自带免费模型</span></td>
+          <td data-label="第三方软件/中转站"><span class="dash">—</span><span class="third-sub">同时是 Magpie 的供能源头</span></td>
+          <td data-label="购买链接"><span class="dash">—</span></td>
+          <td data-label="备注"><span class="note-text">常用。杂活主力之一</span></td>
+        </tr>
+        <tr data-cat="coding">
+          <td data-label="功能内容"><span class="func">编码 / 杂活</span></td>
+          <td data-label="费用"><span class="fee free">免费</span></td>
+          <td data-label="Agent"><span class="common wrap-ok"><span class="star">★</span>DeepSeek Harness（dsh）</span></td>
+          <td data-label="模型"><span class="common"><span class="star">★</span>DeepSeek V4.1 Flash</span></td>
+          <td data-label="第三方软件/中转站"><span class="dash">—</span><span class="third-sub">MIT 开源，一切皆插件，本地 127.0.0.1:3080</span></td>
+          <td data-label="购买链接"><span class="dash">—</span></td>
+          <td data-label="备注"><span class="note-text">常用。杂活主力之一</span></td>
+        </tr>
+        <tr data-cat="chat">
+          <td data-label="功能内容"><span class="func">对话 / 创作</span></td>
+          <td data-label="费用"><span class="fee">按订阅</span></td>
+          <td data-label="Agent"><span class="common"><span class="star">★</span>Muse</span><span class="model-sub">BOT</span></td>
+          <td data-label="模型"><span class="common"><span class="star">★</span>Claude Opus 5.5</span></td>
+          <td data-label="第三方软件/中转站"><span class="dash">—</span></td>
+          <td data-label="购买链接"><span class="dash">—</span></td>
+          <td data-label="备注"><span class="note-text">常用 BOT。长文、推理、写方案</span></td>
+        </tr>
+        <tr data-cat="chat">
+          <td data-label="功能内容"><span class="func">对话 / 通用</span></td>
+          <td data-label="费用"><span class="fee">按订阅</span></td>
+          <td data-label="Agent"><span class="common"><span class="star">★</span>ChatGPT</span><span class="model-sub">桌面 Agent + BOT 双入口</span></td>
+          <td data-label="模型"><span class="common"><span class="star">★</span>GPT-6 Astra</span></td>
+          <td data-label="第三方软件/中转站"><span class="dash">—</span></td>
+          <td data-label="购买链接"><span class="dash">—</span></td>
+          <td data-label="备注"><span class="note-text">常用。通用问答与 Agent 任务</span></td>
+        </tr>
+        <tr data-cat="chat">
+          <td data-label="功能内容"><span class="func">对话 / 随手问</span></td>
+          <td data-label="费用"><span class="fee free">免费</span></td>
+          <td data-label="Agent"><span class="common"><span class="star">★</span>DeepSeek App</span><span class="model-sub">BOT</span></td>
+          <td data-label="模型"><span class="common"><span class="star">★</span>DeepSeek V4.1 Flash</span></td>
+          <td data-label="第三方软件/中转站"><span class="dash">—</span></td>
+          <td data-label="购买链接"><span class="dash">—</span></td>
+          <td data-label="备注"><span class="note-text">常用 BOT。国内直连，随手问</span></td>
+        </tr>
+        <tr data-cat="model">
+          <td data-label="功能内容"><span class="func">中文长文</span></td>
+          <td data-label="费用"><span class="fee">免费 / 按订阅</span></td>
+          <td data-label="Agent"><span class="dash">—</span><span class="model-sub">模型直用</span></td>
+          <td data-label="模型"><span class="common"><span class="star">★</span>Kimi K3.1 Pro</span></td>
+          <td data-label="第三方软件/中转站"><span class="dash">—</span></td>
+          <td data-label="购买链接"><span class="dash">—</span></td>
+          <td data-label="备注"><span class="note-text">常用模型。中文长上下文</span></td>
+        </tr>
+        <tr data-cat="model">
+          <td data-label="功能内容"><span class="func">国产通用</span></td>
+          <td data-label="费用"><span class="fee">免费 / 按订阅</span></td>
+          <td data-label="Agent"><span class="dash">—</span><span class="model-sub">模型直用</span></td>
+          <td data-label="模型"><span class="common"><span class="star">★</span>GLM 5.4</span></td>
+          <td data-label="第三方软件/中转站"><span class="dash">—</span></td>
+          <td data-label="购买链接"><span class="dash">—</span></td>
+          <td data-label="备注"><span class="note-text">常用模型。国内直连</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="empty" id="empty">没有匹配的组合，换个关键词试试。</div>
+  </div>
+
+  <section class="notes" aria-label="口径说明">
+    <h2>口径说明</h2>
+    <ul>
+      <li><b>第一行费用 36 元/月</b>按本次给定口径填写；商家8724 店铺页 30 天 Auto 无限另标 ¥25，以店铺页实时价格为准。Cursor续杯管家到期日为 <b>2026-12-12</b>。</li>
+      <li><b>免费</b>指走免费线：WorkBuddy / DeepSeek 的免费模型、Magpie 开源网关、学生渠道的 Google AI Pro 权益，不含另购订阅。</li>
+      <li><b>Magpie</b> 是老A 上的本地模型网关（127.0.0.1:3425），由 WorkBuddy 免费线供能，Claude Code 与 boot 上 Hermes 都经它调用 DeepSeek V4.1 Flash。</li>
+    </ul>
+  </section>
+
+  <footer>组合来源：上一张总表中标红的常用项（模型 6 · 桌面 Agent 6 · BOT 3）+ 当前在用的 Cursor续杯管家 / Magpie 链路。</footer>
+</main>
+<script>
+(function(){
+  var chips=document.querySelectorAll('.chip');
+  var q=document.getElementById('q');
+  var rows=Array.prototype.slice.call(document.querySelectorAll('#rows tr'));
+  var empty=document.getElementById('empty');
+  var cat='all';
+  function apply(){
+    var term=(q.value||'').trim().toLowerCase();
+    var visible=0;
+    rows.forEach(function(r){
+      var okCat=(cat==='all'||r.getAttribute('data-cat')===cat);
+      var okTerm=(!term||r.textContent.toLowerCase().indexOf(term)>-1);
+      var show=okCat&&okTerm;
+      r.style.display=show?'':'none';
+      if(show)visible++;
+    });
+    empty.style.display=visible?'none':'block';
+  }
+  chips.forEach(function(c){
+    c.addEventListener('click',function(){
+      chips.forEach(function(x){x.setAttribute('aria-pressed','false')});
+      c.setAttribute('aria-pressed','true');
+      cat=c.getAttribute('data-filter');
+      apply();
+    });
+  });
+  q.addEventListener('input',apply);
+})();
+</script>
+</body>
+</html>
