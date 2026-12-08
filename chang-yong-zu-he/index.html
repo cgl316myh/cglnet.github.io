@@ -91,6 +91,17 @@
   .notes b{color:var(--ink)}
   .notes p{margin:0;color:var(--muted);font-size:14.5px}
   .notes p a{font-weight:600;text-decoration:none;border-bottom:1px solid currentColor}
+  /* magpie free models */
+  .magpie-free{margin-top:22px}
+  .magpie-free h2{font-size:20px;font-weight:900;letter-spacing:-.01em;margin:0 0 8px}
+  .magpie-free .intro{color:var(--muted);font-size:14.5px;margin:0 0 14px;max-width:860px}
+  .magpie-free .intro b{color:var(--ink)}
+  col.m-model{width:17%} col.m-chan{width:20%} col.m-id{width:30%} col.m-note{width:33%}
+  .mid{font-family:"JetBrains Mono",monospace;font-size:13px;word-break:break-all}
+  .chan-name{font-weight:700;white-space:nowrap}
+  .chan-name.wrap-ok{white-space:normal}
+  .chan-link{display:block;margin-top:2px;font-size:13px}
+  .chan-link a{text-decoration:none;border-bottom:1px solid currentColor;word-break:break-all}
   footer{color:var(--faint);font-size:13px;margin-top:16px}
   /* mobile: table -> cards, no sideways scroll */
   @media (max-width:760px){
@@ -233,6 +244,51 @@
   <section class="notes" aria-label="Token 中转站">
     <h2>Token 中转站</h2>
     <p><a href="https://tokenprice.cc/" target="_blank" rel="noopener">tokenprice.cc</a> — Token 中转站比价/购买入口。</p>
+  </section>
+
+  <section class="magpie-free" aria-label="通过 Magpie 中转后免费调用的模型">
+    <h2>通过 Magpie 中转后免费调用的模型</h2>
+    <p class="intro">Magpie 本地网关 <b>127.0.0.1:3425</b>，把各免费渠道聚到一起，Agent / 客户端只连 Magpie 即可换模型；免费额度、限速、有效期以上游实时目录为准。</p>
+    <div class="card">
+      <table aria-label="通过 Magpie 中转后免费调用的模型表">
+        <colgroup><col class="m-model"><col class="m-chan"><col class="m-id"><col class="m-note"></colgroup>
+        <thead>
+          <tr><th scope="col">模型</th><th scope="col">免费中转站 / 渠道</th><th scope="col">Magpie 里模型 ID / 接入方式</th><th scope="col">备注</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="模型"><span class="plain-name">DeepSeek V4.1 Flash</span></td>
+            <td data-label="免费中转站/渠道"><span class="chan-name wrap-ok">WorkBuddy AI（国际版）</span></td>
+            <td data-label="Magpie 里模型 ID / 接入方式">经 Magpie 的 WorkBuddy 插件接入，老A Magpie 127.0.0.1:3425</td>
+            <td data-label="备注"><span class="note-text" style="margin-top:0">2026-12-06 实测国际版 deepseek-v4.1-flash 限免，倍率 x0.00，活动结束免费角标消失；免费以实时目录 / 倍率为准，活动随时结束</span></td>
+          </tr>
+          <tr>
+            <td data-label="模型"><span class="plain-name">DeepSeek V4.1 Flash</span></td>
+            <td data-label="免费中转站/渠道"><span class="chan-name">TokenRouter</span><span class="chan-link"><a href="https://www.tokenrouter.com/console" target="_blank" rel="noopener">tokenrouter.com/console</a></span></td>
+            <td data-label="Magpie 里模型 ID / 接入方式"><span class="mid">deepseek/deepseek-v4.1-flash-1017-free</span><span class="model-sub">Base URL：https://api.tokenrouter.com/v1</span></td>
+            <td data-label="备注"><span class="note-text" style="margin-top:0">输入输出均 $0，感恩节限时、无结束日期、限速，须用准确的 -free 模型 ID；免费以实时目录 / 倍率为准，活动随时结束</span></td>
+          </tr>
+          <tr>
+            <td data-label="模型"><span class="plain-name">DeepSeek V4.1 Flash</span></td>
+            <td data-label="免费中转站/渠道"><span class="chan-name wrap-ok">OpenCode Zen（经 Magpie）</span></td>
+            <td data-label="Magpie 里模型 ID / 接入方式"><span class="mid">opencode-zen/deepseek-v4.1-flash-free</span></td>
+            <td data-label="备注"><span class="note-text" style="margin-top:0">Magpie 添加 OpenCode Zen 供应商后接入；免费以实时目录 / 倍率为准，活动随时结束</span></td>
+          </tr>
+          <tr>
+            <td data-label="模型"><span class="plain-name">GLM-5.3-Flash</span></td>
+            <td data-label="免费中转站/渠道"><span class="chan-name wrap-ok">OpenCode Zen（经 Magpie）</span></td>
+            <td data-label="Magpie 里模型 ID / 接入方式"><span class="mid">opencode-zen/glm-5.3-flash-free</span></td>
+            <td data-label="备注"><span class="note-text" style="margin-top:0">Magpie 添加 OpenCode Zen 供应商后接入；免费以实时目录 / 倍率为准，活动随时结束</span></td>
+          </tr>
+          <tr>
+            <td data-label="模型"><span class="plain-name">hy4-flash</span></td>
+            <td data-label="免费中转站/渠道"><span class="chan-name wrap-ok">WorkBuddy AI（国际版 / 国内版）</span></td>
+            <td data-label="Magpie 里模型 ID / 接入方式">经 Magpie 的 WorkBuddy 插件接入</td>
+            <td data-label="备注"><span class="note-text" style="margin-top:0">2026-12-06 实测两版均限免，以实时目录为准；免费以实时目录 / 倍率为准，活动随时结束</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 
   <section class="notes" aria-label="口径说明">
