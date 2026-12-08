@@ -41,7 +41,7 @@ footer{margin-top:32px;font-size:13px;color:var(--muted)}
 <body>
 <div class="wrap">
   <h1>国内外代表性 Agent 模型和 BOT 整理</h1>
-  <p class="lead">三层结构：<strong>模型是大脑，桌面 Agent 是手脚，BOT 是嘴巴</strong>。同一个模型换上不同的「壳」，就能变成三种形态——差别不在聪不聪明，而在它在哪里干活、怎么跟人打交道。共收录 69 条（模型 18 · 桌面 Agent 18 · BOT 27 · 平台/框架补充 6），国内 32 条、国外 37 条，整理于 2026 年 12 月。</p>
+  <p class="lead">三层结构：<strong>模型是大脑，桌面 Agent 是手脚，BOT 是嘴巴</strong>。同一个模型换上不同的「壳」，就能变成三种形态——差别不在聪不聪明，而在它在哪里干活、怎么跟人打交道。共收录 70 条（模型 18 · 桌面 Agent 18 · BOT 27 · 平台/框架补充 7），国内 33 条、国外 37 条，整理于 2026 年 12 月。</p>
 
   <div class="filters">
     <label for="q">关键词</label>
@@ -61,7 +61,7 @@ footer{margin-top:32px;font-size:13px;color:var(--muted)}
       <option value="platform">平台 / 框架</option>
     </select>
   </div>
-  <div class="count" id="countText">显示全部 69 条</div>
+  <div class="count" id="countText">显示全部 70 条</div>
 
   <section id="sec-model">
     <h2>第一层 · 模型（大脑）18 条</h2>
@@ -91,7 +91,7 @@ footer{margin-top:32px;font-size:13px;color:var(--muted)}
   </section>
 
   <section id="sec-platform">
-    <h2>补充 · 平台 / 框架 6 条</h2>
+    <h2>补充 · 平台 / 框架 7 条</h2>
     <p class="small">63 条主表之外的开发框架与企业平台，单独补充。注：DeepSeek Harness 兼具框架属性，同时见桌面 Agent 国内表。</p>
     <table>
       <thead><tr><th>地区</th><th>名称</th><th>厂商</th><th>收费</th><th>国内访问</th><th>简介</th></tr></thead>
@@ -115,7 +115,7 @@ footer{margin-top:32px;font-size:13px;color:var(--muted)}
   <p><strong>避坑提醒：</strong>Agent 的「演示效果」和「稳定交付」差距很大，选型务必用自己的真实任务压测 10–20 个用例；涉及政务、测绘涉密数据时，优先选可私有化、数据不出内网的开源模型 + 本地平台；国外产品注意网络与合规，Manus、Devin 等国内不能直连，国内同类活优先看国产桌面 Agent；价格变化快，本页价格仅作量级参考，请以各官网当日为准。</p>
 
   <footer>
-    <p>数据来源：Agentic Index（llmbenchmark.ai，2026-12-07）、DataLearner Agent 榜（12-04）、IDC 中国智能体平台份额、公开报道。63 条主数据按来源表整理，另补充平台 / 框架 6 条，共 69 条。产品迭代极快，功能描述以各官方最新发布为准。</p>
+    <p>数据来源：Agentic Index（llmbenchmark.ai，2026-12-07）、DataLearner Agent 榜（12-04）、IDC 中国智能体平台份额、公开报道。63 条主数据按来源表整理，另补充平台 / 框架 7 条，共 70 条。产品迭代极快，功能描述以各官方最新发布为准。</p>
   </footer>
 </div>
 
@@ -195,9 +195,10 @@ var PLATFORMS=[
  ["Microsoft Copilot + AutoGen","Microsoft","global","Copilot 嵌入 Office / Windows / GitHub，Copilot Studio 供企业低代码搭 BOT；开源框架 AutoGen 是多智能体协作的代表作。适合企业办公与团队协作。"],
  ["Salesforce Agentforce","Salesforce","global","企业级 Agent 平台代表，把智能体嵌入 CRM，做客服、销售、营销自动化，是 ToB Agent 落地的标杆。适合大企业数字化。"],
  ["FastGPT","开源社区","cn","国产开源知识库问答与工作流平台，专注 RAG + 可视化编排，被大量中小企业用于客服与内部知识 BOT 私有化部署。适合企业知识库 BOT。"],
- ["OpenBot","CopilotKit","global","MIT 开源自托管 AI 同事工作台模板，可搭和管理多个 Bot，团队级多 Bot 治理，记忆层单独授权不开源，与 Hermes 重叠；收费否（开源免费自托管）。"]
+ ["OpenBot","CopilotKit","global","MIT 开源自托管 AI 同事工作台模板，可搭和管理多个 Bot，团队级多 Bot 治理，记忆层单独授权不开源，与 Hermes 重叠；收费否（开源免费自托管）。"],
+ ["Magpie","yetone（GitHub yetone/magpie）","cn","本地模型网关 / 反代软件，MIT 开源，Go 写，2026 年 9 月发布；在本机跑一个网关，把订阅、编码套餐 Key、按量 API Key、本地模型统一汇成一个模型池，默认监听 127.0.0.1:3425，支持 OpenAI / Anthropic / Gemini 协议互转；订阅可跨 Agent 共用，额度耗尽自动切换，可本地脱敏、记用量成本；你在老A上就是用它走 WorkBuddy 免费线供 boot 的 Hermes。"]
 ];
-var FEE={"Gemini 4 Neon": "是", "Claude Fable 5.2": "是", "Claude Opus 5.5": "是", "GPT-6.2 Astra": "是", "GPT-6 Astra": "是", "Claude Sonnet 5.5": "是", "GPT-6.2 Sol": "是", "Grok 4.7": "是", "Mistral Large 4": "是", "Kimi K3.1 Pro": "是", "Qwen4 Max": "是", "MiniMax M4": "是", "GLM 5.4": "是", "MiMo-V2.6-Pro": "是", "DeepSeek V4.1 Flash": "是", "GLM 5.3 Flash": "是", "Qwen4 35B A3B": "否", "Xing4.1-Preview": "是", "WorkBuddy": "否", "豆包工作": "否", "千问办公": "否", "百度搭子": "否", "AutoGLM": "否", "TRAE / Qoder": "否", "实在 Agent": "是", "Kimi 桌面端": "否", "DeepSeek Harness（dsh）": "否", "Claude Code / Desktop": "是", "ChatGPT 桌面 + Agent 模式": "是", "Gemini Antigravity": "否", "Cursor": "否", "Windsurf": "否", "Manus": "是", "Genspark": "否", "Grok Build": "是", "Devin": "是", "扣子 Coze": "否", "文心智能体": "否", "腾讯元器": "否", "百炼 Agent": "否", "腾讯云 ADP": "是", "讯飞星辰": "否", "智谱清言 / 豆包 / 元宝": "否", "钉钉 / 企微 / 飞书机器人": "否", "DeepSeek App": "否", "通义千问 App": "否", "文小言": "否", "讯飞星火": "否", "天工": "否", "ChatGPT GPTs": "否", "Claude Projects / Skills": "否", "Gemini Gems": "是", "Copilot Studio": "是", "Poe": "否", "Character.AI": "否", "Telegram / Discord Bot": "否", "Dify / n8n": "否", "Grok / Grok Bot": "否", "Muse": "否", "Meta AI": "否", "Perplexity": "否", "Copilot（消费版）": "否", "Le Chat": "否", "LangChain / LangGraph": "否", "AutoGPT / CrewAI": "否", "Microsoft Copilot + AutoGen": "否", "Salesforce Agentforce": "是", "FastGPT": "否", "OpenBot": "否"};
+var FEE={"Gemini 4 Neon": "是", "Claude Fable 5.2": "是", "Claude Opus 5.5": "是", "GPT-6.2 Astra": "是", "GPT-6 Astra": "是", "Claude Sonnet 5.5": "是", "GPT-6.2 Sol": "是", "Grok 4.7": "是", "Mistral Large 4": "是", "Kimi K3.1 Pro": "是", "Qwen4 Max": "是", "MiniMax M4": "是", "GLM 5.4": "是", "MiMo-V2.6-Pro": "是", "DeepSeek V4.1 Flash": "是", "GLM 5.3 Flash": "是", "Qwen4 35B A3B": "否", "Xing4.1-Preview": "是", "WorkBuddy": "否", "豆包工作": "否", "千问办公": "否", "百度搭子": "否", "AutoGLM": "否", "TRAE / Qoder": "否", "实在 Agent": "是", "Kimi 桌面端": "否", "DeepSeek Harness（dsh）": "否", "Claude Code / Desktop": "是", "ChatGPT 桌面 + Agent 模式": "是", "Gemini Antigravity": "否", "Cursor": "否", "Windsurf": "否", "Manus": "是", "Genspark": "否", "Grok Build": "是", "Devin": "是", "扣子 Coze": "否", "文心智能体": "否", "腾讯元器": "否", "百炼 Agent": "否", "腾讯云 ADP": "是", "讯飞星辰": "否", "智谱清言 / 豆包 / 元宝": "否", "钉钉 / 企微 / 飞书机器人": "否", "DeepSeek App": "否", "通义千问 App": "否", "文小言": "否", "讯飞星火": "否", "天工": "否", "ChatGPT GPTs": "否", "Claude Projects / Skills": "否", "Gemini Gems": "是", "Copilot Studio": "是", "Poe": "否", "Character.AI": "否", "Telegram / Discord Bot": "否", "Dify / n8n": "否", "Grok / Grok Bot": "否", "Muse": "否", "Meta AI": "否", "Perplexity": "否", "Copilot（消费版）": "否", "Le Chat": "否", "LangChain / LangGraph": "否", "AutoGPT / CrewAI": "否", "Microsoft Copilot + AutoGen": "否", "Salesforce Agentforce": "是", "FastGPT": "否", "OpenBot": "否", "Magpie": "否"};
 var FEE_NOTE={"WorkBuddy": "免费版可用，付费版额度与功能更多。", "TRAE / Qoder": "有免费版 / 免费额度，付费版解锁更多用量。", "Cursor": "有免费版，付费版额度与功能更多。", "Windsurf": "有免费版，付费版额度更高。", "Genspark": "免费版可用，付费版额度更高。", "扣子 Coze": "免费起步，付费版扩容。", "百炼 Agent": "免费额度起步，付费版按量扩容。", "ChatGPT GPTs": "使用免费，自建并发布 GPT 需付费订阅。", "Claude Projects / Skills": "免费版可用（有限），付费版解锁完整功能。", "Poe": "免费版可用，付费版可订阅更多 Bot 与额度。", "Character.AI": "免费版可用，付费版有优先与增强功能。", "Perplexity": "免费版可用，付费版检索额度更高。", "Le Chat": "免费版可用，付费版面向企业与更高额度。", "Grok / Grok Bot": "免费版有限可用，付费版额度更高。", "Microsoft Copilot + AutoGen": "AutoGen 开源免费，Copilot 部分需付费许可。"};
 var ACCESS_YES={"Dify / n8n": 1, "LangChain / LangGraph": 1, "AutoGPT / CrewAI": 1, "OpenBot": 1};
 var ACCESS_NOTE={"TRAE / Qoder": "TRAE 分国内版与国际版，国内版可直接使用，国际版需海外网络。", "Cursor": "免费版国内可直接访问，但付费订阅需海外支付。", "Windsurf": "免费版国内可直接访问，但付费订阅需海外支付。", "Genspark": "免费版国内可直接访问，付费版需海外支付。", "Le Chat": "免费版国内可直接访问，付费版需海外支付。", "Dify / n8n": "开源可自部署，国内可直接部署使用；官方云服务需海外网络。", "LangChain / LangGraph": "开源框架，国内可通过包镜像安装使用。", "AutoGPT / CrewAI": "开源项目，国内可自行部署使用。", "OpenBot": "开源自托管，国内可自行部署使用。", "Microsoft Copilot + AutoGen": "其中 AutoGen 开源框架国内可用，Copilot 服务国内不可直接用。"};
