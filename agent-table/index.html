@@ -7,9 +7,9 @@
 <link rel="icon" href="data:,">
 <title>国内外代表性 Agent 模型和 BOT 整理</title>
 <style>
-:root{ --bg:#ffffff; --ink:#1a1d21; --muted:#5f666f; --line:#d8d8d8; --head:#f2f2f2; }
+:root{ --bg:#ffffff; --ink:#1a1d21; --muted:#5f666f; --line:#d8d8d8; --head:#f2f2f2; --red:#c62828; --common-bg:#fdf1f1; }
 @media (prefers-color-scheme: dark){
-  :root{ --bg:#17191c; --ink:#e8eaed; --muted:#a3a9b2; --line:#3a3e44; --head:#23262b; }
+  :root{ --bg:#17191c; --ink:#e8eaed; --muted:#a3a9b2; --line:#3a3e44; --head:#23262b; --red:#ff6b6b; --common-bg:#2e1d1d; }
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6;font-size:15px}
@@ -30,6 +30,11 @@ td.num{text-align:right;white-space:nowrap}
 td.fee,td.access{text-align:center;white-space:nowrap}
 td.region{white-space:nowrap;vertical-align:middle;text-align:center;font-weight:600;background:var(--head)}
 .count{font-size:13px;color:var(--muted);margin-top:6px}
+.common-note{color:var(--red);font-weight:600}
+tr.common td{background:var(--common-bg)}
+tr.common td.region{background:var(--head);border-left:4px solid var(--red)}
+.common-name{color:var(--red);font-weight:700}
+.common-star{color:var(--red);font-weight:700;white-space:nowrap}
 @media (max-width:640px){
   table{font-size:12px}
   th,td{padding:4px 5px}
@@ -65,7 +70,7 @@ footer{margin-top:32px;font-size:13px;color:var(--muted)}
 
   <section id="sec-model">
     <h2>第一层 · 模型（大脑）18 条</h2>
-    <p class="small">负责想：规划、推理、工具调用。「Agent 分」为 Agentic Index，越高越能自己走完多步任务；价格为输出侧美元 / 百万 token。先国外后国内，各自按分数降序。</p>
+    <p class="small">负责想：规划、推理、工具调用。「Agent 分」为 Agentic Index，越高越能自己走完多步任务；价格为输出侧美元 / 百万 token。先国外后国内，各自按分数降序。<span class="common-note">红色 ★ 为常用 / 重要，已置于表顶。</span></p>
     <table>
       <thead><tr><th>地区</th><th>名称</th><th>厂商</th><th>Agent 分</th><th>输出价</th><th>收费</th><th>国内访问</th><th>简介</th></tr></thead>
       <tbody id="tbody-model"></tbody>
@@ -74,7 +79,7 @@ footer{margin-top:32px;font-size:13px;color:var(--muted)}
 
   <section id="sec-desktop">
     <h2>第二层 · 桌面 Agent（手脚）18 条</h2>
-    <p class="small">在电脑上操作：开浏览器、点 App、改仓库、跑终端，把想好的事真正做完。国外 9 条 + 国内 9 条，先国外后国内。</p>
+    <p class="small">在电脑上操作：开浏览器、点 App、改仓库、跑终端，把想好的事真正做完。国外 9 条 + 国内 9 条，先国外后国内。<span class="common-note">红色 ★ 为常用 / 重要，已置于表顶。</span></p>
     <table>
       <thead><tr><th>地区</th><th>名称</th><th>厂商</th><th>收费</th><th>国内访问</th><th>简介</th></tr></thead>
       <tbody id="tbody-desktop"></tbody>
@@ -83,7 +88,7 @@ footer{margin-top:32px;font-size:13px;color:var(--muted)}
 
   <section id="sec-bot">
     <h2>第三层 · BOT（嘴巴）27 条</h2>
-    <p class="small">在微信 / 网页 / App 里接待人：答问、接单、陪聊，是普通人最先接触到的那一层。国外 14 条 + 国内 13 条，先国外后国内。</p>
+    <p class="small">在微信 / 网页 / App 里接待人：答问、接单、陪聊，是普通人最先接触到的那一层。国外 14 条 + 国内 13 条，先国外后国内。<span class="common-note">红色 ★ 为常用 / 重要，已置于表顶。</span></p>
     <table>
       <thead><tr><th>地区</th><th>名称</th><th>厂商</th><th>收费</th><th>国内访问</th><th>简介</th></tr></thead>
       <tbody id="tbody-bot"></tbody>
@@ -207,23 +212,42 @@ function accessOf(name, region){ if(ACCESS_YES[name]) return '是'; return regio
 function withNote(name, intro){ var out=intro; var n=FEE_NOTE[name]; if(n) out+='（'+n+'）'; var a=ACCESS_NOTE[name]; if(a) out+='（'+a+'）'; return out; }
 function regionText(r){ return r==="cn" ? "国内" : "国外"; }
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+var COMMON_MODELS=["Gemini 4 Neon","Claude Opus 5.5","GPT-6 Astra","Kimi K3.1 Pro","GLM 5.4","DeepSeek V4.1 Flash"];
+var COMMON_DESKTOP=["Claude Code / Desktop","ChatGPT 桌面 + Agent 模式","Gemini Antigravity","Cursor","WorkBuddy","DeepSeek Harness（dsh）"];
+var COMMON_BOTS=["Muse","ChatGPT GPTs","DeepSeek App"];
 function byRegion(rows){
   var g=rows.filter(function(m){return m[2]==='global';});
   var c=rows.filter(function(m){return m[2]==='cn';});
   return g.concat(c);
 }
+function orderedRows(rows, commonList){
+  var base=byRegion(rows);
+  if(!commonList || !commonList.length) return base.map(function(m){return {row:m,common:false};});
+  var top=[];
+  commonList.forEach(function(name){
+    base.forEach(function(m){ if(m[0]===name) top.push({row:m,common:true}); });
+  });
+  var rest=base.filter(function(m){return commonList.indexOf(m[0])===-1;}).map(function(m){return {row:m,common:false};});
+  return top.concat(rest);
+}
+function nameHtml(name, common){
+  if(common) return '<span class="common-name">'+esc(name)+'</span> <span class="common-star">★常用</span>';
+  return esc(name);
+}
 function renderModels(){
-  document.getElementById('tbody-model').innerHTML = byRegion(MODELS).map(function(m){
+  document.getElementById('tbody-model').innerHTML = orderedRows(MODELS, COMMON_MODELS).map(function(item){
+    var m=item.row;
     var intro=withNote(m[0], m[5]);
-    var search=(m[0]+" "+m[1]+" "+intro).toLowerCase();
-    return '<tr data-region="'+m[2]+'" data-search="'+esc(search)+'"><td class="region">'+regionText(m[2])+'</td><td>'+esc(m[0])+'</td><td>'+esc(m[1])+'</td><td class="num">'+(m[3]===null?"—":m[3].toFixed(1))+'</td><td class="num">'+esc(m[4])+'</td><td class="fee">'+feeOf(m[0])+'</td><td class="access">'+accessOf(m[0], m[2])+'</td><td>'+esc(intro)+'</td></tr>';
+    var search=(m[0]+" "+m[1]+" "+intro+(item.common?" 常用":"")).toLowerCase();
+    return '<tr'+(item.common?' class="common"':'')+' data-region="'+m[2]+'" data-search="'+esc(search)+'"><td class="region">'+regionText(m[2])+'</td><td>'+nameHtml(m[0], item.common)+'</td><td>'+esc(m[1])+'</td><td class="num">'+(m[3]===null?"—":m[3].toFixed(1))+'</td><td class="num">'+esc(m[4])+'</td><td class="fee">'+feeOf(m[0])+'</td><td class="access">'+accessOf(m[0], m[2])+'</td><td>'+esc(intro)+'</td></tr>';
   }).join('');
 }
-function renderSimple(id, rows){
-  document.getElementById(id).innerHTML = byRegion(rows).map(function(m){
+function renderSimple(id, rows, commonList){
+  document.getElementById(id).innerHTML = orderedRows(rows, commonList).map(function(item){
+    var m=item.row;
     var intro=withNote(m[0], m[3]);
-    var search=(m[0]+" "+m[1]+" "+intro).toLowerCase();
-    return '<tr data-region="'+m[2]+'" data-search="'+esc(search)+'"><td class="region">'+regionText(m[2])+'</td><td>'+esc(m[0])+'</td><td>'+esc(m[1])+'</td><td class="fee">'+feeOf(m[0])+'</td><td class="access">'+accessOf(m[0], m[2])+'</td><td>'+esc(intro)+'</td></tr>';
+    var search=(m[0]+" "+m[1]+" "+intro+(item.common?" 常用":"")).toLowerCase();
+    return '<tr'+(item.common?' class="common"':'')+' data-region="'+m[2]+'" data-search="'+esc(search)+'"><td class="region">'+regionText(m[2])+'</td><td>'+nameHtml(m[0], item.common)+'</td><td>'+esc(m[1])+'</td><td class="fee">'+feeOf(m[0])+'</td><td class="access">'+accessOf(m[0], m[2])+'</td><td>'+esc(intro)+'</td></tr>';
   }).join('');
 }
 function mergeRegions(tbody){
@@ -251,8 +275,8 @@ function mergeAll(){
   });
 }
 renderModels();
-renderSimple('tbody-desktop', DESKTOP);
-renderSimple('tbody-bot', BOTS);
+renderSimple('tbody-desktop', DESKTOP, COMMON_DESKTOP);
+renderSimple('tbody-bot', BOTS, COMMON_BOTS);
 renderSimple('tbody-platform', PLATFORMS);
 mergeAll();
 var SECTIONS=[['sec-model','model'],['sec-desktop','desktop'],['sec-bot','bot'],['sec-platform','platform']];
