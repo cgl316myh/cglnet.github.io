@@ -7,9 +7,9 @@
 <link rel="icon" href="data:,">
 <title>国内外代表性 Agent 模型和 BOT 整理</title>
 <style>
-:root{ --bg:#ffffff; --ink:#1a1d21; --muted:#5f666f; --line:#d8d8d8; --head:#f2f2f2; --red:#c62828; --common-bg:#fdf1f1; }
+:root{ --bg:#ffffff; --ink:#1a1d21; --muted:#5f666f; --line:#d8d8d8; --head:#f2f2f2; --red:#c62828; --common-bg:#fdf1f1; --green:#027a48; --green-bg:#ecfdf3; --amber:#b54708; --amber-bg:#fffaeb; --blue:#175cd3; }
 @media (prefers-color-scheme: dark){
-  :root{ --bg:#17191c; --ink:#e8eaed; --muted:#a3a9b2; --line:#3a3e44; --head:#23262b; --red:#ff6b6b; --common-bg:#2e1d1d; }
+  :root{ --bg:#17191c; --ink:#e8eaed; --muted:#a3a9b2; --line:#3a3e44; --head:#23262b; --red:#ff6b6b; --common-bg:#2e1d1d; --green:#32d583; --green-bg:#0d2b1e; --amber:#fdb022; --amber-bg:#2e2107; --blue:#84adff; }
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6;font-size:15px}
@@ -36,11 +36,31 @@ tr.common td{background:var(--common-bg)}
 tr.common td.region{background:var(--head);border-left:4px solid var(--red)}
 .common-name{color:var(--red);font-weight:700}
 .common-star{color:var(--red);font-weight:700;white-space:nowrap}
+/* 常用组合表 */
+.combo-table td{vertical-align:top}
+.combo-table .func{font-weight:700}
+.combo-table .fee-cell{font-weight:700;white-space:nowrap}
+.combo-table .fee-free{color:var(--green)}
+.combo-table .common{color:var(--red);font-weight:700}
+.combo-table .plain-name{font-weight:700}
+.combo-table .sub{display:block;color:var(--muted);font-size:12.5px;font-weight:400;margin-top:2px;line-height:1.5}
+.combo-table .note-text{color:var(--muted);font-size:13px;display:block;margin-top:4px}
+.combo-table .dash{color:var(--muted)}
+.combo-table .strike{text-decoration:line-through;text-decoration-thickness:2px}
+.combo-table a{color:var(--blue);word-break:break-all}
+.combo-table tr.rec-row td{background:var(--common-bg)}
+.badge{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.badge.rec{background:var(--red);color:#fff}
+.badge.alt{background:var(--amber-bg);color:var(--amber);border:1px solid var(--line)}
 @media (max-width:640px){
   table{font-size:11.5px}
   th,td{padding:4px 3px}
   th{white-space:normal}
   td.name{white-space:nowrap;width:30%;min-width:0;font-size:12px}
+  .combo-table{font-size:11.5px}
+  .combo-table .fee-cell{white-space:normal}
+  .combo-table .sub{font-size:11px}
+  .combo-table .note-text{font-size:11.5px}
 }
 footer{margin-top:32px;font-size:13px;color:var(--muted)}
 </style>
@@ -69,6 +89,97 @@ footer{margin-top:32px;font-size:13px;color:var(--muted)}
     </select>
   </div>
   <div class="count" id="countText">显示全部 72 条</div>
+
+  <section id="sec-combo">
+    <h2>常用组合</h2>
+    <p class="small">把之前标红的常用模型、Agent、BOT 拼成的成套用法。主力编码就是第一行：<strong>Cursor + 自身 Auto 模型 + Cursor续杯管家，36 元/月</strong>。<span class="common-note">★ 红色为之前标红的常用 / 重要项；第一行浅红底为首选推荐组合。</span></p>
+    <table class="combo-table" aria-label="常用组合表">
+      <thead><tr><th>功能内容</th><th>费用</th><th>Agent</th><th>模型</th><th>第三方软件 / 中转站</th><th>购买链接</th><th>备注</th></tr></thead>
+      <tbody>
+        <tr class="rec-row">
+          <td><span class="func">编码</span></td>
+          <td><span class="fee-cell">36元/月</span></td>
+          <td><span class="common">★Cursor</span></td>
+          <td>Auto<span class="sub">Cursor 自身 Auto 模型</span></td>
+          <td><span class="plain-name">Cursor续杯管家</span><span class="sub">商家8724，无感换号续用</span></td>
+          <td><a href="https://wzyp.cn/shop/9NW8O5U5" target="_blank" rel="noopener">wzyp.cn/shop/9NW8O5U5</a></td>
+          <td><span class="badge rec">推荐</span><span class="note-text">主力编码组合，Auto 无限</span></td>
+        </tr>
+        <tr>
+          <td><span class="func">编码（备选）</span></td>
+          <td><span class="fee-cell">29.9元起</span></td>
+          <td><span class="common">★Cursor</span></td>
+          <td>Auto / Composer 2.5 Fast</td>
+          <td><span class="plain-name">infinity 号池</span><span class="sub">插件 + 号池无感换号，100 个号 ¥29.9</span></td>
+          <td><a href="https://wzyp.cn/shop/cursor" target="_blank" rel="noopener">wzyp.cn/shop/cursor</a></td>
+          <td><span class="badge alt">备选</span><span class="note-text">商家8724 断货时用这一家</span></td>
+        </tr>
+        <tr>
+          <td><span class="func">编码 / 操作电脑</span></td>
+          <td><span class="fee-cell fee-free">免费</span></td>
+          <td><span class="common">★Claude Code</span></td>
+          <td><span class="common">★DeepSeek V4.1 Flash</span><span class="sub">经 Magpie 线调用；也可切 Claude Opus 5.5</span></td>
+          <td><span class="plain-name">Magpie 网关</span><span class="sub">老A 本地 127.0.0.1:3425，WorkBuddy 免费线供能</span></td>
+          <td><span class="dash">—</span></td>
+          <td><span class="note-text">常用。更擅长操作电脑，可操作 CAD、PS 等；全局已切 Magpie 网关，终端 / 对话都走这条线</span></td>
+        </tr>
+        <tr>
+          <td><span class="func">编码 / 前沿</span></td>
+          <td><span class="fee-cell fee-free">免费</span></td>
+          <td><span class="common strike">★Gemini Antigravity</span></td>
+          <td><span class="common">★Gemini 4 Neon</span></td>
+          <td><span class="dash">—</span></td>
+          <td><span class="dash">—</span></td>
+          <td><span class="note-text">需要一定的技术，国内不好用。现号为学生 / 促销渠道 AI Pro，Antigravity 里 Neon 灰置、仅 Hydrogen 可选</span></td>
+        </tr>
+        <tr>
+          <td><span class="func">杂项</span></td>
+          <td><span class="fee-cell fee-free">免费</span></td>
+          <td><span class="common">★WorkBuddy</span></td>
+          <td><span class="common">★DeepSeek V4.1 Flash</span><span class="sub">自带免费模型</span></td>
+          <td><span class="dash">—</span><span class="sub">同时是 Magpie 的供能源头</span></td>
+          <td><span class="dash">—</span></td>
+          <td><span class="note-text">常用。只做杂项，不做编程</span></td>
+        </tr>
+        <tr>
+          <td><span class="func">简单编程 / 操作电脑</span></td>
+          <td><span class="fee-cell fee-free">免费</span></td>
+          <td><span class="common">★DeepSeek Harness（dsh）</span></td>
+          <td><span class="common">★DeepSeek V4.1 Flash</span></td>
+          <td><span class="dash">—</span><span class="sub">MIT 开源，一切皆插件，本地 127.0.0.1:3080</span></td>
+          <td><span class="dash">—</span></td>
+          <td><span class="note-text">常用。可操作 CAD、PS 等，操作电脑不如 Claude Code 顺手</span></td>
+        </tr>
+        <tr>
+          <td><span class="func">个人助理 / 对话 / 创作</span></td>
+          <td><span class="fee-cell fee-free">免费</span></td>
+          <td><span class="common">★Muse</span><span class="sub">BOT</span></td>
+          <td><span class="common">★Claude Opus 5.5</span></td>
+          <td><span class="dash">—</span></td>
+          <td><span class="dash">—</span></td>
+          <td><span class="note-text">常用 BOT。目前是免费的。长文、推理、写方案</span></td>
+        </tr>
+        <tr>
+          <td><span class="func">对话 / 通用</span></td>
+          <td><span class="fee-cell fee-free">免费</span></td>
+          <td><span class="common">★ChatGPT</span><span class="sub">桌面 Agent + BOT 双入口</span></td>
+          <td><span class="common">★GPT-6 Astra</span></td>
+          <td><span class="dash">—</span></td>
+          <td><span class="dash">—</span></td>
+          <td><span class="note-text">常用。免费够用了。通用问答与 Agent 任务</span></td>
+        </tr>
+        <tr>
+          <td><span class="func">对话 / 随手问</span></td>
+          <td><span class="fee-cell fee-free">免费</span></td>
+          <td><span class="common">★DeepSeek App</span><span class="sub">BOT</span></td>
+          <td><span class="common">★DeepSeek V4.1 Flash</span></td>
+          <td><span class="dash">—</span></td>
+          <td><span class="dash">—</span></td>
+          <td><span class="note-text">常用 BOT。国内直连，随手问</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
 
   <section id="sec-model">
     <h2>第一层 · 模型（大脑）18 条</h2>
