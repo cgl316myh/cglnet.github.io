@@ -96,7 +96,9 @@
   .magpie-free h2{font-size:20px;font-weight:900;letter-spacing:-.01em;margin:0 0 8px}
   .magpie-free .intro{color:var(--muted);font-size:14.5px;margin:0 0 14px;max-width:860px}
   .magpie-free .intro b{color:var(--ink)}
-  col.m-model{width:13%} col.m-type{width:8%} col.m-chan{width:15%} col.m-url{width:16%} col.m-id{width:22%} col.m-note{width:26%}
+  col.m-model{width:20%} col.m-type{width:7%} col.m-chan{width:13%} col.m-url{width:14%} col.m-id{width:20%} col.m-note{width:26%}
+  .magpie-free td[data-label="模型"]{white-space:nowrap;overflow-wrap:normal;word-break:normal}
+  .magpie-free td[data-label="模型"] .plain-name{white-space:nowrap;overflow-wrap:normal;word-break:normal}
   .url-cell a{font-size:13px;font-weight:500;text-decoration:none;border-bottom:1px solid currentColor;word-break:break-all}
   .mid{font-family:"JetBrains Mono",monospace;font-size:13px;word-break:break-all}
   .chan-name{font-weight:700;white-space:nowrap}
@@ -119,6 +121,8 @@
     tr.rec-row td:first-child{box-shadow:none}
     .func{white-space:normal}
     .common,.plain-name{white-space:normal}
+    .magpie-free td[data-label="模型"]{white-space:nowrap;overflow-wrap:normal;word-break:normal}
+    .magpie-free td[data-label="模型"] .plain-name{white-space:nowrap;overflow-wrap:normal;word-break:normal}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
