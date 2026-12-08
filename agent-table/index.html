@@ -52,6 +52,12 @@ tr.common td.region{background:var(--head);border-left:4px solid var(--red)}
 .badge{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12.5px;font-weight:700;white-space:nowrap}
 .badge.rec{background:var(--red);color:#fff}
 .badge.alt{background:var(--amber-bg);color:var(--amber);border:1px solid var(--line)}
+/* Magpie 中转表 */
+.magpie-table a{color:var(--blue);word-break:break-all}
+.magpie-table td.kind{text-align:center;white-space:nowrap}
+.tag{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.tag.free{background:var(--green-bg);color:var(--green);border:1px solid var(--line)}
+.tag.paid{background:var(--amber-bg);color:var(--amber);border:1px solid var(--line)}
 @media (max-width:640px){
   table{font-size:11.5px}
   th,td{padding:4px 3px}
@@ -187,40 +193,98 @@ footer{margin-top:32px;font-size:13px;color:var(--muted)}
   </section>
 
   <section id="sec-magpie-free">
-    <h2>通过 Magpie 中转后免费调用的模型</h2>
-    <p class="small">Magpie 本地网关 127.0.0.1:3425，把各免费渠道聚到一起，Agent / 客户端只连 Magpie 即可换模型；免费额度、限速、有效期以上游实时目录为准。</p>
-    <table aria-label="通过 Magpie 中转后免费调用的模型表">
-      <thead><tr><th>模型</th><th>免费中转站 / 渠道</th><th>Magpie 里模型 ID / 接入方式</th><th>备注</th></tr></thead>
+    <h2>通过 Magpie 中转后免费/收费调用的模型</h2>
+    <p class="small">Magpie 本地网关 127.0.0.1:3425，把各渠道聚到一起，Agent / 客户端只连 Magpie 即可换模型；免费额度、限速、有效期以上游实时目录为准。免费行随时可能结束，收费行按量计费、价格以上游实时价为准。</p>
+    <table class="magpie-table" aria-label="通过 Magpie 中转后免费/收费调用的模型表">
+      <thead><tr><th>模型</th><th>免费/收费</th><th>中转站 / 渠道</th><th>网络地址</th><th>Magpie 里模型 ID / 接入方式</th><th>价格 / 备注</th></tr></thead>
       <tbody>
         <tr>
           <td>DeepSeek V4.1 Flash</td>
+          <td class="kind"><span class="tag free">免费</span></td>
           <td>WorkBuddy AI（国际版）</td>
+          <td><a href="https://www.workbuddy.cn" target="_blank" rel="noopener">www.workbuddy.cn</a></td>
           <td>经 Magpie 的 WorkBuddy 插件接入，老A Magpie 127.0.0.1:3425</td>
           <td>2026-12-06 实测国际版 deepseek-v4.1-flash 限免，倍率 x0.00，活动结束免费角标消失</td>
         </tr>
         <tr>
           <td>DeepSeek V4.1 Flash</td>
-          <td>TokenRouter（<a href="https://www.tokenrouter.com/console" target="_blank" rel="noopener" style="color:var(--blue)">控制台</a>）</td>
+          <td class="kind"><span class="tag free">免费</span></td>
+          <td>TokenRouter</td>
+          <td><a href="https://www.tokenrouter.com/console" target="_blank" rel="noopener">www.tokenrouter.com/console</a></td>
           <td>模型 ID deepseek/deepseek-v4.1-flash-1017-free，Base URL https://api.tokenrouter.com/v1</td>
           <td>输入输出均 $0，感恩节限时、无结束日期、限速，须用准确的 -free 模型 ID</td>
         </tr>
         <tr>
           <td>DeepSeek V4.1 Flash</td>
+          <td class="kind"><span class="tag free">免费</span></td>
           <td>OpenCode Zen（经 Magpie）</td>
+          <td><a href="https://opencode.ai/zen" target="_blank" rel="noopener">opencode.ai/zen</a></td>
           <td>opencode-zen/deepseek-v4.1-flash-free</td>
           <td>Magpie 添加 OpenCode Zen 供应商后接入</td>
         </tr>
         <tr>
           <td>GLM-5.3-Flash</td>
+          <td class="kind"><span class="tag free">免费</span></td>
           <td>OpenCode Zen（经 Magpie）</td>
+          <td><a href="https://opencode.ai/zen" target="_blank" rel="noopener">opencode.ai/zen</a></td>
           <td>opencode-zen/glm-5.3-flash-free</td>
           <td>Magpie 添加 OpenCode Zen 供应商后接入</td>
         </tr>
         <tr>
           <td>hy4-flash</td>
+          <td class="kind"><span class="tag free">免费</span></td>
           <td>WorkBuddy AI（国际版 / 国内版）</td>
+          <td><a href="https://www.workbuddy.cn" target="_blank" rel="noopener">www.workbuddy.cn</a></td>
           <td>经 Magpie 的 WorkBuddy 插件接入</td>
           <td>2026-12-06 实测两版均限免，以实时目录为准</td>
+        </tr>
+        <tr>
+          <td>DeepSeek V4.1 Flash</td>
+          <td class="kind"><span class="tag paid">收费</span></td>
+          <td>DeepSeek 官方 API</td>
+          <td><a href="https://api.deepseek.com" target="_blank" rel="noopener">api.deepseek.com</a></td>
+          <td>deepseek-flash</td>
+          <td>2026-12-08 核实官方价：闲时输入 $0.15、输出 $0.60，高峰输入 $0.30、输出 $1.20（每百万 token），按实时价为准</td>
+        </tr>
+        <tr>
+          <td>DeepSeek V4.1 Flash</td>
+          <td class="kind"><span class="tag paid">收费</span></td>
+          <td>TokenRouter 付费版</td>
+          <td><a href="https://www.tokenrouter.com/console" target="_blank" rel="noopener">www.tokenrouter.com/console</a></td>
+          <td>deepseek/deepseek-v4.1-flash-1017</td>
+          <td>输入 $0.08、输出 $0.30（每百万 token），按实时价为准</td>
+        </tr>
+        <tr>
+          <td>GLM-5.4</td>
+          <td class="kind"><span class="tag paid">收费</span></td>
+          <td>Z.ai 智谱官方</td>
+          <td><a href="https://z.ai" target="_blank" rel="noopener">z.ai</a></td>
+          <td>glm-5.4</td>
+          <td>输入 $1.40、输出 $4.40（每百万 token），按实时价为准</td>
+        </tr>
+        <tr>
+          <td>GLM-5.3-Flash</td>
+          <td class="kind"><span class="tag paid">收费</span></td>
+          <td>Z.ai 智谱官方</td>
+          <td><a href="https://z.ai" target="_blank" rel="noopener">z.ai</a></td>
+          <td>glm-5.3-flash</td>
+          <td>输入 $0.15、输出 $0.50（每百万 token），按实时价为准</td>
+        </tr>
+        <tr>
+          <td>GLM-5.3-FlashX</td>
+          <td class="kind"><span class="tag paid">收费</span></td>
+          <td>Z.ai 智谱官方</td>
+          <td><a href="https://z.ai" target="_blank" rel="noopener">z.ai</a></td>
+          <td>glm-5.3-flashx</td>
+          <td>输入 $0.37、输出 $1.25（每百万 token），按实时价为准</td>
+        </tr>
+        <tr>
+          <td>Kimi K3.1 Pro</td>
+          <td class="kind"><span class="tag paid">收费</span></td>
+          <td>TokenRouter 或 OpenRouter（经 Magpie）</td>
+          <td><a href="https://www.tokenrouter.com/console" target="_blank" rel="noopener">www.tokenrouter.com/console</a></td>
+          <td>经 Magpie 添加 TokenRouter / OpenRouter 供应商后接入，模型 ID 以中转站目录为准</td>
+          <td>按中转站实时价，输出约 $10（每百万 token，见模型表）</td>
         </tr>
       </tbody>
     </table>
